@@ -1,4 +1,5 @@
-// Utility function to generate breadcrumb structured data
+import { site } from "@/config/site";
+
 export function generateBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -7,40 +8,16 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.url
-    }))
+      item: item.url,
+    })),
   };
 }
 
-// Predefined breadcrumbs for each page
-export const breadcrumbs = {
-  home: [
-    { name: "Home", url: "https://pureindiacuisine.com" }
-  ],
-  menu: [
-    { name: "Home", url: "https://pureindiacuisine.com" },
-    { name: "Menu", url: "https://pureindiacuisine.com/food-menu" }
-  ],
-  banquet: [
-    { name: "Home", url: "https://pureindiacuisine.com" },
-    { name: "Banquet", url: "https://pureindiacuisine.com/party" }
-  ],
-  catering: [
-    { name: "Home", url: "https://pureindiacuisine.com" },
-    { name: "Catering", url: "https://pureindiacuisine.com/catering" }
-  ],
-  about: [
-    { name: "Home", url: "https://pureindiacuisine.com" },
-    { name: "About", url: "https://pureindiacuisine.com/about" }
-  ],
-  contact: [
-    { name: "Home", url: "https://pureindiacuisine.com" },
-    { name: "Contact", url: "https://pureindiacuisine.com/contact" }
-  ],
-  gallery: [
-    { name: "Home", url: "https://pureindiacuisine.com" },
-    { name: "Gallery", url: "https://pureindiacuisine.com/gallery" }
-  ]
-};
-
-
+// Build a breadcrumb trail. Pass the trailing crumbs after Home;
+// e.g. buildBreadcrumbs([{ name: "Menu", path: "/menu" }])
+export function buildBreadcrumbs(trail: { name: string; path: string }[]) {
+  return [
+    { name: "Home", url: site.url },
+    ...trail.map((t) => ({ name: t.name, url: `${site.url}${t.path}` })),
+  ];
+}

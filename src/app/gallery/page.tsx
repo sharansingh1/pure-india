@@ -1,75 +1,58 @@
 import { Metadata } from "next";
-import { client } from "@/sanity/lib/client";
-import { defineQuery } from "next-sanity";
 import GalleryPageContent from "./GalleryPageContent";
-import { generateBreadcrumbSchema, breadcrumbs } from "@/lib/breadcrumbs";
-
-export const dynamic = 'force-dynamic';
-
-const GALLERY_QUERY = defineQuery(`*[_type == "galleryImage"]{
-  title,
-  category,
-  "src": image.asset->url
-}`);
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { buildBreadcrumbs } from "@/lib/breadcrumbs";
+import { galleryImages } from "@/data/gallery";
+import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Photo Gallery | Pure Indian Cuisine Las Vegas | Restaurant Photos",
-  description: "View photos of our elegant Indian restaurant interior, delicious food, banquet hall, and events at Pure Indian Cuisine Las Vegas. See our authentic Indian cuisine and beautiful venue.",
-  keywords: ["Pure Indian Cuisine Photos", "Indian Restaurant Gallery Las Vegas", "Restaurant Interior Photos", "Indian Food Photos Las Vegas", "Banquet Hall Photos"],
-  openGraph: {
-    title: "Photo Gallery | Pure Indian Cuisine Las Vegas",
-    description: "View photos of our elegant restaurant interior, delicious Indian dishes, banquet hall, and special events.",
-    images: [
-      {
-        url: "/images/restaurant-interior.png",
-        width: 1200,
-        height: 630,
-        alt: "Pure Indian Cuisine Restaurant Interior Gallery",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Photo Gallery | Pure Indian Cuisine Las Vegas",
-    description: "View photos of our elegant restaurant interior, delicious Indian dishes, banquet hall, and special events.",
-    images: ["/images/restaurant-interior.png"],
-  },
-  alternates: {
-    canonical: "https://pureindiacuisine.com/gallery",
-  },
+  title: "Photo Gallery — Pure Indian Cuisine Las Vegas",
+  description:
+    "Photos of our food, dining room, view, Royal Banquet Hall and events at Pure Indian Cuisine in Las Vegas.",
+  alternates: { canonical: `${site.url}/gallery` },
 };
 
 export default async function GalleryPage() {
-  const images = await client.fetch(GALLERY_QUERY, {}, { next: { revalidate: 0 } });
+  // Sanity merge is optional — only attempt it when the project is configured,
+  // so the gallery still builds and renders with local images otherwise.
+  let sanityImages: typeof galleryImages = [];
+  if (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID && process.env.NEXT_PUBLIC_SANITY_DATASET) {
+    try {
+      const { client } = await import("@/sanity/lib/client");
+      const { defineQuery } = await import("next-sanity");
+      const GALLERY_QUERY = defineQuery(`*[_type == "galleryImage"]{
+        title,
+        category,
+        "src": image.asset->url
+      }`);
+      const result = await client.fetch(GALLERY_QUERY, {}, { next: { revalidate: 3600 } });
+      sanityImages = (result || []).filter((img: { src: string }) => Boolean(img.src));
+    } catch {
+      sanityImages = [];
+    }
+  }
+
+  const images = [...galleryImages, ...sanityImages];
+  const trail = buildBreadcrumbs([{ name: "Gallery", path: "/gallery" }]);
 
   return (
-    <>
+    <main>
+      <Breadcrumbs trail={trail} />
+      <div className="container mx-auto px-4 pb-6">
+        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory">Gallery</h1>
+      </div>
+      <GalleryPageContent images={images} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ImageGallery",
-            "@id": "https://pureindiacuisine.com/gallery",
-            name: "Pure Indian Cuisine Photo Gallery",
-            description: "Photos of our elegant restaurant interior, delicious Indian dishes, banquet hall, and special events.",
-            url: "https://pureindiacuisine.com/gallery",
-            image: images.map((img: any) => ({
-              "@type": "ImageObject",
-              url: img.src,
-              name: img.title || "Gallery Image",
-              description: img.category || "Restaurant Photo"
-            }))
-          })
+            name: `${site.name} Photo Gallery`,
+            url: `${site.url}/gallery`,
+          }),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbs.gallery))
-        }}
-      />
-      <GalleryPageContent images={images} />
-    </>
+    </main>
   );
 }

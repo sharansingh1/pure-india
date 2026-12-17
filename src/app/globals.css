@@ -3,45 +3,56 @@
 @tailwind utilities;
 
 :root {
-  --background: #050505;
-  --foreground: #ededed;
+  --background: #0b0908;
+  --foreground: #f4ede1;
 
-  /* Premium Gold Palette */
-  --gold: #D4AF37;
-  --gold-light: #F4CF57;
-  --gold-dark: #AA8C2C;
-  --gold-metallic: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+  /* Royal palette — Mughal palace at night overlooking a runway */
+  --ink: #0b0908;
+  --ink-2: #15110e;
+  --line: rgba(201, 162, 77, 0.18);
 
-  /* Deep Luxury Colors */
-  --red-accent: #8B0000;
-  --red-deep: #4a0404;
-  --card-bg: #0a0a0a;
-  --card-border: rgba(212, 175, 55, 0.15);
+  --gold: #c9a24d;
+  --gold-bright: #e6c77a;
+  --gold-deep: #8c6a24;
+  --gold-light: #e6c77a;
+  --gold-metallic: linear-gradient(135deg, #8c6a24, #e6c77a, #c9a24d, #f4ede1, #8c6a24);
+
+  --burgundy: #5e0f1a;
+  --burgundy-deep: #3a0810;
+
+  --ivory: #f4ede1;
+  --muted: #b9ae9c;
+
+  /* legacy aliases kept for components not yet migrated */
+  --red-accent: #5e0f1a;
+  --red-deep: #3a0810;
+  --card-bg: #15110e;
+  --card-border: rgba(201, 162, 77, 0.18);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ink);
+  color: var(--ivory);
   font-family: var(--font-montserrat), sans-serif;
   overflow-x: hidden;
   position: relative;
 }
 
-/* Noise Texture Overlay */
+/* Lightweight local texture — no external request */
 body::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
-  opacity: 0.03;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(201, 162, 77, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+  opacity: 0.4;
   pointer-events: none;
   z-index: 50;
 }
 
-/* Typography Utilities */
 h1,
 h2,
 h3,
@@ -49,6 +60,11 @@ h4,
 h5,
 h6 {
   font-family: var(--font-cinzel), serif;
+}
+
+.font-accent {
+  font-family: var(--font-cormorant), serif;
+  font-style: italic;
 }
 
 .text-gold-gradient {
@@ -64,7 +80,12 @@ h6 {
   border-image-slice: 1;
 }
 
-/* Custom Scrollbar */
+/* Arch-shaped image frame echoing the logo's mihrab arch */
+.arch-frame {
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -74,10 +95,21 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(201, 162, 77, 0.3);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.6);
+  background: rgba(201, 162, 77, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

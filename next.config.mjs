@@ -15,13 +15,28 @@ const nextConfig = {
     async redirects() {
         return [
             {
-                source: '/menu',
-                destination: '/food-menu',
+                source: '/food-menu',
+                destination: '/menu',
+                permanent: true,
+            },
+            {
+                source: '/party',
+                destination: '/royal-banquet-hall',
                 permanent: true,
             },
             {
                 source: '/banquet',
-                destination: '/party',
+                destination: '/royal-banquet-hall',
+                permanent: true,
+            },
+            {
+                source: '/hookah',
+                destination: '/lounge',
+                permanent: true,
+            },
+            {
+                source: '/events',
+                destination: '/private-events',
                 permanent: true,
             },
         ];

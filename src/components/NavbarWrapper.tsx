@@ -2,15 +2,21 @@
 
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
+import AnnouncementBar from "./AnnouncementBar";
+import StickyMobileBar from "./StickyMobileBar";
 
 export default function NavbarWrapper() {
   const pathname = usePathname();
-  
-  // Don't show navbar on studio pages
+
   if (pathname?.startsWith("/studio")) {
     return null;
   }
 
-  return <Navbar />;
+  return (
+    <>
+      <AnnouncementBar />
+      <Navbar />
+      <StickyMobileBar />
+    </>
+  );
 }
-

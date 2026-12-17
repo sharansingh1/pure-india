@@ -1,63 +1,76 @@
 import { Metadata } from "next";
-import AboutPageContent from "./AboutPageContent";
-import { generateBreadcrumbSchema, breadcrumbs } from "@/lib/breadcrumbs";
+import Image from "next/image";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { buildBreadcrumbs } from "@/lib/breadcrumbs";
+import { site } from "@/config/site";
+import { media } from "@/config/media";
 
 export const metadata: Metadata = {
-  title: "About Pure Indian Cuisine Las Vegas | Our Story & Authentic Indian Food",
-  description: "Learn about Pure Indian Cuisine's mission to bring authentic Indian flavors to Las Vegas. Established in 2024, we serve traditional North Indian cuisine with modern elegance at 1405 E Sunset Rd.",
-  keywords: ["About Pure Indian Cuisine", "Indian Restaurant History Las Vegas", "Our Story Las Vegas", "Authentic Indian Food Las Vegas"],
-  openGraph: {
-    title: "Our Story | About Pure Indian Cuisine Las Vegas",
-    description: "Learn about Pure Indian Cuisine's mission to bring authentic Indian flavors to Las Vegas. Established in 2024.",
-    images: [
-      {
-        url: "/images/restaurant-interior.png",
-        width: 1200,
-        height: 630,
-        alt: "Pure Indian Cuisine Restaurant Interior",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Our Story | About Pure Indian Cuisine Las Vegas",
-    description: "Learn about Pure Indian Cuisine's mission to bring authentic Indian flavors to Las Vegas.",
-    images: ["/images/restaurant-interior.png"],
-  },
-  alternates: {
-    canonical: "https://pureindiacuisine.com/about",
-  },
+  title: "Our Story — Pure Indian Cuisine Las Vegas",
+  description:
+    "Pure Indian Cuisine is under new ownership since December 2025, serving Indian & Mediterranean food with runway views across from Harry Reid Airport.",
+  alternates: { canonical: `${site.url}/about` },
 };
 
 export default function AboutPage() {
-    return (
-      <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "AboutPage",
-              "@id": "https://pureindiacuisine.com/about",
-              name: "About Pure Indian Cuisine",
-              description: "Learn about Pure Indian Cuisine's mission to bring authentic Indian flavors to Las Vegas. Established in 2024.",
-              url: "https://pureindiacuisine.com/about",
-              mainEntity: {
-                "@type": "Restaurant",
-                name: "Pure Indian Cuisine",
-                foundingDate: "2024",
-                description: "Pure Indian Cuisine was born from a desire to redefine the Indian dining experience in Las Vegas. We believe that Indian cuisine is an art form—a delicate balance of spices, textures, and aromas that deserves to be presented with the same elegance and sophistication as the world's finest cuisines."
-              }
-            })
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbs.about))
-          }}
-        />
-        <AboutPageContent />
-      </>
-    );
+  const trail = buildBreadcrumbs([{ name: "Our Story", path: "/about" }]);
+  return (
+    <main>
+      <Breadcrumbs trail={trail} />
+      <section className="container mx-auto px-4 pb-14 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">Our Story</h1>
+          <div className="font-montserrat text-ivory/90 space-y-4">
+            <p>
+              Pure Indian Cuisine has served Las Vegas for years at {site.legalAddress}. {site.ownershipNote} —
+              the current owners reopened the restaurant on December 14, 2025, bringing a renewed
+              focus on authentic Indian and Mediterranean food, hospitality, and the restaurant's
+              singular view of Harry Reid International Airport and the Las Vegas Strip.
+            </p>
+            <p>
+              Every dish is halal, and we keep an extensive selection of vegetarian and vegan
+              options on the menu. Our dining room's floor-to-ceiling windows put guests
+              face-to-face with planes taking off and landing, with the Strip skyline rising
+              behind the runway — a view we built the whole space around.
+            </p>
+            <p>
+              Beyond the restaurant, the Royal Banquet Hall and Royal Lounge host everything from
+              weddings and sangeet nights to corporate dinners and birthday parties, all backed by
+              our in-house catering.
+            </p>
+          </div>
+        </div>
+        <div className="relative aspect-[4/3] arch-frame">
+          <Image
+            src={media.diningRoom[0].src}
+            alt={media.diningRoom[0].alt}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </div>
+      </section>
+
+      {/* Team/chef: hidden until real photos exist — TODO(Sharan) */}
+      {media.team.chef && (
+        <section className="container mx-auto px-4 pb-14">
+          <h2 className="font-cinzel text-2xl text-ivory mb-6">Our Team</h2>
+        </section>
+      )}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: site.name,
+            url: site.url,
+            foundingDate: site.reopenedDate,
+            sameAs: [site.social.instagram, site.social.facebook, site.social.tiktok].filter(Boolean),
+          }),
+        }}
+      />
+    </main>
+  );
 }

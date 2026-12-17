@@ -1,223 +1,235 @@
 import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Hero from "@/components/Hero";
-import MenuBook from "@/components/MenuBook";
-import InfoSection from "@/components/InfoSection";
-import Footer from "@/components/Footer";
-import FeaturedDish from "@/components/FeaturedDish";
-import Testimonials from "@/components/Testimonials";
-import OrderSection from "@/components/OrderSection";
-import ConventionSection from "@/components/ConventionSection";
-// import HookahLoungeSection from "@/components/HookahLoungeSection";
-import { client } from "@/sanity/lib/client";
-import { defineQuery } from "next-sanity";
-
-export const dynamic = 'force-dynamic';
+import SignatureDishes from "@/components/SignatureDishes";
+import FAQSection from "@/components/FAQSection";
+import NewsletterSignup from "@/components/NewsletterSignup";
+import { OrderButton, SecondaryLink, CallButton } from "@/components/ui/CTAButtons";
+import { site } from "@/config/site";
+import { media } from "@/config/media";
+import { homeFaqItems } from "@/data/faq";
+import { restaurantSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Pure Indian Cuisine | Fine Dining Las Vegas | Authentic Indian Restaurant",
-  description: "Discover amazing Indian food in Las Vegas! Experience authentic fine dining a la carte. Featuring a premium bar and banquet hall. Near Las Vegas airport.",
-  keywords: ["Indian fine dining Las Vegas", "Authentic Indian restaurant Las Vegas", "A La Carte Indian Menu", "Pure Indian Cuisine Las Vegas", "Indian food near me"],
-  openGraph: {
-    title: "Pure Indian Cuisine Las Vegas | Authentic Indian Food Restaurant Near Airport",
-    description: "Amazing Indian food in Las Vegas! Authentic North Indian cuisine, premium a la carte dining, and banquet hall. Located at 1405 E Sunset Rd near Las Vegas airport.",
-    images: [
-      {
-        url: "/icon.jpg",
-        width: 512,
-        height: 512,
-        alt: "Pure Indian Cuisine Logo",
-      },
-    ],
-  },
-  alternates: {
-    canonical: "https://pureindiacuisine.com",
-  },
+  title: "Indian & Mediterranean Restaurant Las Vegas | Airport View",
+  description:
+    "Halal Indian & Mediterranean restaurant across from Harry Reid Airport. Daily lunch buffet, full bar, banquet hall for 470 and a private lounge. Order online.",
+  alternates: { canonical: site.url },
 };
 
-
-export default async function Home() {
+export default function Home() {
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-ink">
       <Hero />
-      <OrderSection />
-      <ConventionSection />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": ["Restaurant", "FoodEstablishment", "LocalBusiness"],
-            "@id": "https://pureindiacuisine.com",
-            name: "Pure Indian Cuisine",
-            image: [
-              "https://pureindiacuisine.com/images/hero-background.jpg",
-              "https://pureindiacuisine.com/images/restaurant-interior.png"
-            ],
-            url: "https://pureindiacuisine.com",
-            telephone: "+17028975555",
-            menu: "https://pureindiacuisine.com/food-menu",
-            servesCuisine: ["Indian", "North Indian", "Indo-Chinese"],
-            priceRange: "$$",
-            description: "Experience amazing Indian fine dining in Las Vegas. From authentic a la carte curries to our premium bar and banquet hall.",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "1405 E Sunset Rd",
-              addressLocality: "Las Vegas",
-              addressRegion: "NV",
-              postalCode: "89119",
-              addressCountry: "US"
-            },
-            areaServed: {
-              "@type": "City",
-              name: "Las Vegas",
-              "@id": "https://www.wikidata.org/wiki/Q23768"
-            },
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: 36.0719,
-              longitude: -115.1337
-            },
-            containedInPlace: {
-              "@type": "City",
-              name: "Las Vegas"
-            },
-            hasMap: "https://www.google.com/maps/place/1405+E+Sunset+Rd,+Las+Vegas,+NV+89119",
-            openingHoursSpecification: [
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                opens: "11:00",
-                closes: "15:00"
-              },
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                opens: "18:00",
-                closes: "21:00"
-              }
-            ],
-            hasMenu: {
-              "@type": "Menu",
-              "@id": "https://pureindiacuisine.com/food-menu",
-              name: "Pure Indian Cuisine Menu",
-              url: "https://pureindiacuisine.com/food-menu"
-            },
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: "Dining Options",
-              itemListElement: [
-                {
-                  "@type": "Offer",
-                  itemOffered: {
-                    "@type": "Service",
-                    name: "Fine Dining A La Carte",
-                    description: "Premium chef-curated Indian fine dining experience"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  itemOffered: {
-                    "@type": "Service",
-                    name: "Banquet Hall Rental",
-                    description: "Event space for weddings and parties, capacity 500"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  itemOffered: {
-                    "@type": "Service",
-                    name: "Catering Services",
-                    description: "Full-service Indian catering for events"
-                  }
-                }
-              ]
-            },
-            sameAs: [
-              "https://www.instagram.com/pureindiancuisinevegas/",
-              "https://www.tiktok.com/@pureindiancuisinevegas"
-            ],
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.8",
-              reviewCount: "150"
-            }
-          })
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What is an excellent Indian restaurant in Las Vegas?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Pure Indian Cuisine is a premier Indian restaurant in Las Vegas, offering amazingly authentic North Indian cuisine and premium fine dining. Located at 1405 E Sunset Rd near the Las Vegas airport, we serve traditional dishes like butter chicken, tandoori, biryani, and more."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Where can I find Indian food near Las Vegas airport?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Pure Indian Cuisine is located at 1405 E Sunset Rd, Las Vegas, NV 89119, just minutes from the Las Vegas airport. We offer authentic Indian food including a premium a la carte menu and professional catering services."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "What are the best Indian dishes at Pure Indian Cuisine?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Our most popular dishes include butter chicken, tandoori chicken, lamb vindaloo, chicken biryani, paneer tikka masala, and our extensive selection of vegetarian curries. Every dish is prepared fresh to order."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Is Pure Indian Cuisine vegetarian-friendly?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes! Pure Indian Cuisine offers extensive vegetarian options including vegetable curries, paneer dishes, dosa, vegetarian biryani, and many appetizers. We clearly mark all vegetarian items on our menu."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Does Pure Indian Cuisine offer catering?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes! Pure Indian Cuisine provides full-service catering for weddings, corporate events, and parties. We offer live tandoor stations, chaat counters, and customized menus. Contact us for catering inquiries."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "What are Pure Indian Cuisine's hours?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Pure Indian Cuisine is open daily from 11:00 AM to 3:00 PM and 6:00 PM to 9:00 PM."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Does Pure Indian Cuisine have a banquet hall?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes! Pure Indian Cuisine has an elegant banquet hall that can accommodate up to 500 guests. Perfect for weddings, receptions, corporate events, and parties. We provide full catering services for all events."
-                }
-              }
-            ]
-          })
-        }}
-      />
-      <InfoSection />
-      {/* <MenuBook menuItems={menuItems} /> */}
-      <FeaturedDish />
-      {/* <HookahLoungeSection /> */}
-      <Testimonials />
 
-      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            url: site.url,
+            name: site.name,
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema()) }}
+      />
+
+      {/* Three quick paths */}
+      <section className="py-16 bg-ink">
+        <div className="container mx-auto px-4 grid md:grid-cols-3 gap-6">
+          {[
+            { title: "Lunch Buffet", desc: `${site.lunchBuffet.time}, daily`, href: "/buffet" },
+            { title: "Order for Pickup/Delivery", desc: "Best prices ordering direct", href: "/order" },
+            { title: "Host an Event", desc: "Banquet hall, lounge & catering", href: "/private-events" },
+          ].map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="group border border-line rounded-sm p-8 text-center hover:border-gold/60 transition-colors bg-ink-2"
+            >
+              <h3 className="font-cinzel text-xl text-ivory group-hover:text-gold transition-colors">
+                {c.title}
+              </h3>
+              <p className="text-muted font-montserrat mt-2">{c.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Lunch buffet band */}
+      <section className="py-16 bg-burgundy-deep">
+        <div className="container mx-auto px-4 text-center max-w-3xl">
+          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">Lunch Buffet</h2>
+          <p className="font-accent text-xl text-gold-bright mb-6">
+            Lunch Buffet, every day {site.lunchBuffet.time}. ${site.lunchBuffet.adultPrice}. Kids{" "}
+            {site.lunchBuffet.kidsAges} ${site.lunchBuffet.kidsPrice}. Under 5 eat free.
+          </p>
+          <p className="text-ivory/80 font-montserrat mb-8">
+            Rotating curries, tandoori, biryani, fresh naan, desserts and Mediterranean favorites —
+            rotates daily.
+          </p>
+          <SecondaryLink href="/buffet" label="See the Buffet" />
+        </div>
+      </section>
+
+      <SignatureDishes />
+
+      {/* The View */}
+      <section className="py-20 bg-ink">
+        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+          <div className="relative aspect-[4/3] arch-frame order-2 md:order-1">
+            <Image
+              src={media.viewNight.src}
+              alt={media.viewNight.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+          <div className="order-1 md:order-2">
+            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-3 font-montserrat">
+              The View
+            </p>
+            <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">
+              Runway on One Side, the Strip on the Other
+            </h2>
+            <p className="text-muted font-montserrat leading-relaxed mb-6">{site.view}</p>
+            <div className="flex flex-wrap gap-4">
+              <CallButton label="Reserve a Table" />
+              <SecondaryLink href="/private-events" label="Plan a Group Dinner" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Indian + Mediterranean split */}
+      <section className="py-20 bg-ink-2">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-10">
+            Indian &amp; Mediterranean, Under One Roof
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <Link href="/menu#non-veg-curry" className="border border-line rounded-sm p-8 hover:border-gold/60 transition-colors bg-ink">
+              <h3 className="font-cinzel text-xl text-gold mb-2">Indian</h3>
+              <p className="text-muted font-montserrat">
+                Butter chicken, tandoori, biryani and fresh naan from our tandoor.
+              </p>
+            </Link>
+            <Link href="/mediterranean-grill-las-vegas" className="border border-line rounded-sm p-8 hover:border-gold/60 transition-colors bg-ink">
+              <h3 className="font-cinzel text-xl text-gold mb-2">Mediterranean</h3>
+              <p className="text-muted font-montserrat">
+                Kabobs, chicken shawarma, falafel, hummus and Greek salad.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Events teaser */}
+      <section className="py-20 bg-ink">
+        <div className="container mx-auto px-4">
+          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory text-center mb-10">
+            Private Events &amp; Celebrations
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <Link href="/royal-banquet-hall" className="border border-line rounded-sm p-8 bg-ink-2 hover:border-gold/60 transition-colors">
+              <h3 className="font-cinzel text-lg text-gold mb-2">Royal Banquet Hall</h3>
+              <p className="text-muted font-montserrat text-sm">
+                {site.spaces.royalBanquetHall.capacity} guests · {site.spaces.royalBanquetHall.size} · stage · full bar
+              </p>
+            </Link>
+            <Link href="/lounge" className="border border-line rounded-sm p-8 bg-ink-2 hover:border-gold/60 transition-colors">
+              <h3 className="font-cinzel text-lg text-gold mb-2">The Royal Lounge</h3>
+              <p className="text-muted font-montserrat text-sm">
+                {site.spaces.royalLounge.capacity} guests · private · Strip views
+              </p>
+            </Link>
+            <Link href="/private-events" className="border border-line rounded-sm p-8 bg-ink-2 hover:border-gold/60 transition-colors">
+              <h3 className="font-cinzel text-lg text-gold mb-2">Restaurant Buyout</h3>
+              <p className="text-muted font-montserrat text-sm">
+                Runway &amp; Strip views · full bar · buffet service available
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Catering teaser */}
+      <section className="py-20 bg-burgundy-deep">
+        <div className="container mx-auto px-4 text-center max-w-2xl">
+          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">Catering</h2>
+          <p className="text-ivory/80 font-montserrat mb-8">
+            Custom Indian catering for weddings, offices and parties — halal and vegetarian-friendly,
+            with menus built around your event.
+          </p>
+          <SecondaryLink href="/catering" label="Get a Catering Quote" />
+        </div>
+      </section>
+
+      {/* Why guests come back */}
+      <section className="py-20 bg-ink">
+        <div className="container mx-auto px-4">
+          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory text-center mb-10">
+            Why Guests Come Back
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto text-center">
+            {[
+              "Halal",
+              "Vegetarian & vegan options",
+              "Full bar",
+              "Free Wi-Fi",
+              "Free parking",
+              "TVs for the game",
+            ].map((item) => (
+              <div key={item} className="font-montserrat text-ivory">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews — hidden until Sharan provides quotes */}
+      {/* TODO(Sharan): add 3 real Google review quotes (first name + date) to show this section */}
+
+      {/* Visit */}
+      <section className="py-20 bg-ink-2">
+        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10">
+          <div>
+            <h2 className="font-cinzel text-3xl text-ivory mb-4">Visit</h2>
+            <p className="font-montserrat text-muted leading-relaxed">
+              {site.legalAddress}
+              <br />
+              {site.floor}
+              <br />
+              Open {site.hours.label}
+              <br />
+              {site.parking}
+            </p>
+          </div>
+          <div className="flex items-center justify-start md:justify-end gap-4">
+            <SecondaryLink href="/contact" label="Directions & Hours" />
+          </div>
+        </div>
+      </section>
+
+      <FAQSection items={homeFaqItems} title="Common Questions" />
+
+      {/* Stay in the loop */}
+      <section className="py-20 bg-ink text-center">
+        <div className="container mx-auto px-4">
+          <h2 className="font-cinzel text-3xl text-ivory mb-3">Stay in the Loop</h2>
+          <p className="text-muted font-montserrat mb-8">
+            Get buffet updates, events and new dishes.
+          </p>
+          <NewsletterSignup />
+        </div>
+      </section>
     </main>
   );
 }

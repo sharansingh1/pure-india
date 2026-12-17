@@ -1,32 +1,45 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat } from "next/font/google";
+import { Cinzel, Montserrat, Cormorant_Garamond } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import NavbarWrapper from "@/components/NavbarWrapper";
-import BuffetBanner from "@/components/BuffetBanner";
+import Footer from "@/components/Footer";
+import { site } from "@/config/site";
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "600", "700"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  display: "swap",
+  style: ["italic"],
+  weight: ["400", "500"],
 });
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pureindiacuisine.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Pure Indian Cuisine Las Vegas | Authentic Indian Food Restaurant Near Airport | Fine Dining & Banquet Hall",
-    template: "%s | Pure Indian Cuisine Las Vegas"
+    default: "Pure Indian Cuisine | Indian & Mediterranean Dining Las Vegas",
+    template: "%s | Pure Indian Cuisine",
   },
-  description: "Amazing Indian food in Las Vegas! Authentic North Indian cuisine, premium a la carte dining, and banquet hall. Located at 1405 E Sunset Rd near Las Vegas airport. Open Mon-Sat 11am-9pm, Sun 11am-8pm. Butter chicken, tandoori, biryani, and vegetarian options.",
-  keywords: ["Indian food Las Vegas", "Indian restaurant Las Vegas", "Authentic Indian food Las Vegas", "Fine Dining Indian Las Vegas", "Indian food near me", "Indian restaurant near airport", "Butter chicken Las Vegas", "Tandoori Las Vegas", "Biryani Las Vegas", "Indian food delivery Las Vegas", "Vegetarian Indian food Las Vegas", "North Indian food Las Vegas", "Indian catering Las Vegas", "Banquet hall Las Vegas", "Wedding venue Las Vegas", "Pure Indian Cuisine", "1405 E Sunset Rd", "Indian food 89119"],
-  authors: [{ name: "Pure Indian Cuisine" }],
-  creator: "Pure Indian Cuisine",
-  publisher: "Pure Indian Cuisine",
+  description:
+    "Indian & Mediterranean dining with runway views across from Harry Reid Airport. Halal, vegetarian & vegan options, daily lunch buffet, full bar, and the Royal Banquet Hall for up to 470 guests.",
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
   robots: {
     index: true,
     follow: true,
@@ -43,56 +56,47 @@ export const metadata: Metadata = {
       { url: "/icon.jpg", sizes: "any" },
       { url: "/icon.jpg", type: "image/jpeg" },
     ],
-    apple: [
-      { url: "/icon.jpg", sizes: "180x180" },
-    ],
+    apple: [{ url: "/icon.jpg", sizes: "180x180" }],
     shortcut: "/icon.jpg",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://pureindiacuisine.com",
-    siteName: "Pure Indian Cuisine",
-    title: "Pure Indian Cuisine Las Vegas | Authentic Indian Food Restaurant Near Airport",
-    description: "Amazing Indian food in Las Vegas! Authentic North Indian cuisine, premium a la carte dining, and banquet hall. Located at 1405 E Sunset Rd near Las Vegas airport. Open Mon-Sat 11am-9pm, Sun 11am-8pm.",
+    url: site.url,
+    siteName: site.name,
+    title: "Pure Indian Cuisine | Indian & Mediterranean Dining Las Vegas",
+    description:
+      "Indian & Mediterranean dining with runway views across from Harry Reid Airport. Halal, daily lunch buffet, full bar, and a 470-guest banquet hall.",
     images: [
-      {
-        url: "/icon.jpg",
-        width: 512,
-        height: 512,
-        alt: "Pure Indian Cuisine Logo",
-      },
-      {
-        url: "/images/hero-background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Pure Indian Cuisine - Authentic Indian Restaurant in Las Vegas",
-      },
+      { url: "/images/hero-background.jpg", width: 1200, height: 630, alt: `${site.name} dining room` },
+      { url: "/icon.jpg", width: 512, height: 512, alt: `${site.name} logo` },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pure Indian Cuisine Las Vegas | Authentic Indian Food Restaurant Near Airport",
-    description: "Amazing Indian food in Las Vegas! Authentic North Indian cuisine, premium a la carte dining, and banquet hall. Open Mon-Sat 11am-9pm, Sun 11am-8pm.",
-    images: ["/icon.jpg", "/images/hero-background.jpg"],
+    title: "Pure Indian Cuisine | Indian & Mediterranean Dining Las Vegas",
+    description:
+      "Indian & Mediterranean dining with runway views across from Harry Reid Airport.",
+    images: ["/images/hero-background.jpg"],
     creator: "@pureindiancuisinevegas",
     site: "@pureindiancuisinevegas",
   },
   alternates: {
-    canonical: "https://pureindiacuisine.com",
+    canonical: site.url,
   },
   verification: {
     google: "7eenxrb-UaXIQ4DLnFxcxULAkx959LSRrOj2nN5tX3o",
   },
   category: "Restaurant",
-  classification: "Indian Restaurant, Fine Dining, Banquet Hall, Catering",
   other: {
     "geo.region": "US-NV",
     "geo.placename": "Las Vegas",
-    "geo.position": "36.0719;-115.1337",
-    "ICBM": "36.0719, -115.1337",
+    "geo.position": `${site.geo.lat};${site.geo.lng}`,
+    ICBM: `${site.geo.lat}, ${site.geo.lng}`,
   },
 };
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({
   children,
@@ -102,11 +106,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cinzel.variable} ${montserrat.variable} antialiased bg-black text-white`}
+        className={`${cinzel.variable} ${cormorant.variable} ${montserrat.variable} antialiased bg-ink text-ivory`}
       >
-        {/* <BuffetBanner /> */}
         <NavbarWrapper />
         {children}
+        <Footer />
+        <Analytics />
+        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>
   );

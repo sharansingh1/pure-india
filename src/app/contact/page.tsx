@@ -1,75 +1,114 @@
 import { Metadata } from "next";
-import ContactPageContent from "./ContactPageContent";
-import { generateBreadcrumbSchema, breadcrumbs } from "@/lib/breadcrumbs";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import InquiryForm from "@/components/InquiryForm";
+import { buildBreadcrumbs } from "@/lib/breadcrumbs";
+import { site } from "@/config/site";
+import { SecondaryLink } from "@/components/ui/CTAButtons";
 
 export const metadata: Metadata = {
-    title: "Contact Pure Indian Cuisine Las Vegas | Reservations & Phone Number",
-    description: "Contact Pure Indian Cuisine in Las Vegas for reservations, banquet bookings, or catering. Located at 1405 E Sunset Rd, Las Vegas, NV 89119. Phone: (702) 897-5555. Open Mon-Sat 11am-9pm, Sun 11am-8pm.",
-    keywords: ["Contact Pure Indian Cuisine", "Indian Restaurant Reservations Las Vegas", "Banquet Booking Las Vegas", "Catering Inquiry Las Vegas", "Pure Indian Cuisine Phone Number", "Restaurant Near Airport Las Vegas"],
-    openGraph: {
-        title: "Contact Pure Indian Cuisine | Reservations & Inquiries Las Vegas",
-        description: "Contact Pure Indian Cuisine in Las Vegas for reservations, banquet hall bookings, or catering inquiries. Located at 1405 E Sunset Rd.",
-        images: [
-            {
-                url: "/images/restaurant-interior.png",
-                width: 1200,
-                height: 630,
-                alt: "Pure Indian Cuisine Contact Information",
-            },
-        ],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: "Contact Pure Indian Cuisine | Reservations & Inquiries Las Vegas",
-        description: "Contact Pure Indian Cuisine in Las Vegas for reservations, banquet hall bookings, or catering inquiries.",
-        images: ["/images/restaurant-interior.png"],
-    },
-    alternates: {
-        canonical: "https://pureindiacuisine.com/contact",
-    },
+  title: "Visit Pure Indian Cuisine — Directions, Hours & Contact",
+  description:
+    "Visit Pure Indian Cuisine at 1405 E Sunset Rd, Las Vegas (2nd floor, elevator available). Hours, directions, phone, email, and reservation requests.",
+  alternates: { canonical: `${site.url}/contact` },
 };
 
 export default function ContactPage() {
-    return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "ContactPage",
-                        "@id": "https://pureindiacuisine.com/contact",
-                        name: "Contact Pure Indian Cuisine",
-                        description: "Contact Pure Indian Cuisine in Las Vegas for reservations, banquet hall bookings, or catering inquiries.",
-                        url: "https://pureindiacuisine.com/contact",
-                        mainEntity: {
-                            "@type": "Restaurant",
-                            name: "Pure Indian Cuisine",
-                            telephone: "+17028975555",
-                            address: {
-                                "@type": "PostalAddress",
-                                streetAddress: "1405 E Sunset Rd",
-                                addressLocality: "Las Vegas",
-                                addressRegion: "NV",
-                                postalCode: "89119",
-                                addressCountry: "US"
-                            },
-                            geo: {
-                                "@type": "GeoCoordinates",
-                                latitude: 36.0719,
-                                longitude: -115.1337
-                            }
-                        }
-                    })
-                }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbs.contact))
-                }}
-            />
-            <ContactPageContent />
-        </>
-    );
+  const trail = buildBreadcrumbs([{ name: "Contact", path: "/contact" }]);
+  return (
+    <main>
+      <Breadcrumbs trail={trail} />
+      <section className="container mx-auto px-4 pb-14 grid lg:grid-cols-2 gap-14">
+        <div>
+          <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
+            Visit Pure Indian Cuisine
+          </h1>
+
+          <div className="font-montserrat text-ivory space-y-6 mb-10">
+            <div>
+              <h2 className="text-gold text-sm uppercase tracking-widest mb-2">Address</h2>
+              <p className="text-muted">
+                {site.legalAddress}
+                <br />
+                {site.floor}
+              </p>
+            </div>
+            <div>
+              <h2 className="text-gold text-sm uppercase tracking-widest mb-2">Hours</h2>
+              <table className="text-muted text-sm">
+                <tbody>
+                  <tr>
+                    <td className="pr-4 py-1">Dine-in</td>
+                    <td>{site.hours.label}</td>
+                  </tr>
+                  <tr>
+                    <td className="pr-4 py-1">Takeout / Delivery</td>
+                    <td>{site.takeoutDeliveryHours.label}</td>
+                  </tr>
+                  <tr>
+                    <td className="pr-4 py-1">Lunch Buffet</td>
+                    <td>
+                      {site.lunchBuffet.days} {site.lunchBuffet.time}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h2 className="text-gold text-sm uppercase tracking-widest mb-2">Phone &amp; Email</h2>
+              <p className="text-muted">
+                <a href={`tel:${site.phoneMainTel}`} className="hover:text-gold">{site.phoneMain}</a> (Main)
+                <br />
+                <a href={`tel:${site.phoneEventsTel}`} className="hover:text-gold">{site.phoneEvents}</a> (Events &amp; Catering)
+                <br />
+                <a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a>
+              </p>
+            </div>
+            <div>
+              <h2 className="text-gold text-sm uppercase tracking-widest mb-2">Parking</h2>
+              <p className="text-muted">{site.parking}</p>
+            </div>
+            <div>
+              <h2 className="text-gold text-sm uppercase tracking-widest mb-2">Getting Here</h2>
+              <p className="text-muted">
+                From the Strip: a short rideshare or drive north on Las Vegas Blvd / I-15. From
+                Harry Reid International Airport: we're directly across the street, minutes from
+                the terminals.
+              </p>
+            </div>
+          </div>
+
+          {site.googleMapsEmbedSrc ? (
+            <div className="aspect-video rounded-sm overflow-hidden border border-line mb-6">
+              <iframe
+                src={site.googleMapsEmbedSrc}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          ) : site.googleMapsUrl ? (
+            <SecondaryLink href={site.googleMapsUrl} label="Get Directions" />
+          ) : (
+            <p className="text-muted text-sm italic">
+              {/* TODO(Sharan): add Google Maps share link / embed src */}
+              Call {site.phoneMain} for directions.
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-14">
+          <div>
+            <h2 className="font-cinzel text-2xl text-ivory mb-5">Reserve a Table</h2>
+            <InquiryForm type="reservation" />
+          </div>
+          <div>
+            <h2 className="font-cinzel text-2xl text-ivory mb-5">Send a Message</h2>
+            <InquiryForm type="contact" />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
