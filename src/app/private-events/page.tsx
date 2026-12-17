@@ -22,7 +22,7 @@ const spaces = [
   {
     name: site.spaces.restaurantBuyout.name,
     href: "/private-events#restaurant-buyout",
-    capacity: site.spaces.restaurantBuyout.capacity ? `${site.spaces.restaurantBuyout.capacity} guests` : "Capacity: ask us",
+    capacity: site.spaces.restaurantBuyout.capacity ?? "Capacity: ask us",
     detail: "Runway & Strip views · full bar · buffet available",
   },
   {

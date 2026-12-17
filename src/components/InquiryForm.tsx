@@ -124,7 +124,7 @@ export default function InquiryForm({
               <label className={labelClass} htmlFor="fulfillment">Pickup or delivery</label>
               <select id="fulfillment" name="fulfillment" className={inputClass}>
                 <option>Pickup</option>
-                <option>Delivery</option>
+                <option>Delivery & Setup</option>
               </select>
             </div>
             <div>

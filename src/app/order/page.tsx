@@ -8,7 +8,7 @@ import { CallButton } from "@/components/ui/CTAButtons";
 export const metadata: Metadata = {
   title: "Order Indian Food Online — Pickup & Delivery Las Vegas",
   description:
-    "Order Pure Indian Cuisine online for pickup or delivery. Best prices ordering direct, or use DoorDash, Uber Eats or Grubhub. Takeout hours 11 AM–9:30 PM daily.",
+    "Order Pure Indian Cuisine online for pickup or delivery. Best prices ordering direct, or use DoorDash or Uber Eats. Takeout hours 11 AM–9:30 PM daily.",
   alternates: { canonical: `${site.url}/order` },
 };
 

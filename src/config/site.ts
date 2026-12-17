@@ -40,7 +40,7 @@ export const site = {
     "https://www.doordash.com/store/desi-dhaba-the-indian-kitchen-las-vegas-27897577/33366948/",
   ubereatsUrl:
     "https://www.ubereats.com/store/pure-indian-cuisine-west-dessert-inn-rd/lGDiEfe7UoONUvq_yHV6qw",
-  grubhubUrl: "", // TODO(Sharan): add Grubhub store link
+  grubhubUrl: "", // Not offered for now — keep empty so Grubhub buttons/links stay hidden
 
   social: {
     instagram: "https://www.instagram.com/pureindiancuisinevegas/",
@@ -49,11 +49,12 @@ export const site = {
     yelp: "", // TODO(Sharan): add Yelp URL once claimed
   },
 
-  googleMapsUrl: "", // TODO(Sharan): Google Maps share link
-  googleReviewUrl: "", // TODO(Sharan): Google Business Profile "Get more reviews" link
-  googleMapsEmbedSrc: "", // TODO(Sharan): Google Maps → Share → Embed a map → copy src
+  googleMapsUrl: "https://maps.app.goo.gl/JamwY8uMiJSwcJUm9",
+  googleReviewUrl: "https://g.page/r/CZed0DbZxF7gEAE/review",
+  googleMapsEmbedSrc:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3224.9062546396135!2d-115.13678752419509!3d36.07139057246433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c8c57ded19f7ab%3A0xe05ec4d936d09d97!2sPure%20Indian%20Cuisine!5e0!3m2!1sen!2sus!4v1797480546582!5m2!1sen!2sus",
 
-  geo: { lat: 36.0719, lng: -115.1337 },
+  geo: { lat: 36.07139, lng: -115.13679 },
 
   ownershipNote: "Under new ownership since December 2025",
   reopenedDate: "2025-12-14",
@@ -71,8 +72,8 @@ export const site = {
     "Big floor-to-ceiling windows on the 2nd floor, directly across the street from Harry Reid International Airport — planes take off and land right in front of you, with the whole Las Vegas Strip skyline beyond. Great by day and at night.",
   breakfast: null,
   giftCards: null,
-  deliveryPartners: ["DoorDash", "Uber Eats", "Grubhub"],
-  catering: "Custom quotes only — no fixed packages or per-person prices.",
+  deliveryPartners: ["DoorDash", "Uber Eats"],
+  catering: "Custom quotes only — no fixed packages or per-person prices. Pickup and delivery with setup are both available.",
 
   signatureDishSlugs: [
     "butter-chicken",
@@ -110,7 +111,7 @@ export const site = {
     restaurantBuyout: {
       name: "The Restaurant (private booking)",
       features: ["Full bar", "Runway & Strip views", "TVs", "Buffet service available", "Dining seating"],
-      capacity: null as number | null, // TODO(Sharan): confirm buyout capacity
+      capacity: "about 100 guests" as string | null,
     },
     royalLounge: {
       name: "The Royal Lounge",

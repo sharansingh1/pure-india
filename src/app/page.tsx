@@ -4,6 +4,7 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import SignatureDishes from "@/components/SignatureDishes";
 import FAQSection from "@/components/FAQSection";
+import ReviewsSection from "@/components/ReviewsSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { OrderButton, SecondaryLink, CallButton } from "@/components/ui/CTAButtons";
 import { site } from "@/config/site";
@@ -194,8 +195,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reviews — hidden until Sharan provides quotes */}
-      {/* TODO(Sharan): add 3 real Google review quotes (first name + date) to show this section */}
+      <ReviewsSection />
 
       {/* Visit */}
       <section className="py-20 bg-ink-2">

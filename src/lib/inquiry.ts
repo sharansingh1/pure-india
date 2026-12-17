@@ -31,7 +31,7 @@ const cateringSchema = baseSchema.extend({
   type: z.literal("catering"),
   date: z.string().max(40).optional(),
   guestCount: z.string().max(20).optional(),
-  fulfillment: z.enum(["Pickup", "Delivery"]).optional(),
+  fulfillment: z.enum(["Pickup", "Delivery & Setup"]).optional(),
   address: z.string().max(300).optional(),
 });
 
