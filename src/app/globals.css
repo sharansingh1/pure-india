@@ -15,10 +15,22 @@
   --gold-bright: #e6c77a;
   --gold-deep: #8c6a24;
   --gold-light: #e6c77a;
-  --gold-metallic: linear-gradient(135deg, #8c6a24, #e6c77a, #c9a24d, #f4ede1, #8c6a24);
+
+  /* Exact metallic gold ramp used for headlines, seals, and gold buttons */
+  --gold-metallic: linear-gradient(
+    120deg,
+    #aa771c 0%,
+    #bf953f 20%,
+    #fcf6ba 42%,
+    #b38728 58%,
+    #fbf5b7 76%,
+    #aa771c 100%
+  );
+  --gold-metallic-soft: linear-gradient(135deg, #8c6a24, #e6c77a, #c9a24d, #f4ede1, #8c6a24);
 
   --burgundy: #5e0f1a;
   --burgundy-deep: #3a0810;
+  --burgundy-glow: rgba(94, 15, 26, 0.35);
 
   --ivory: #f4ede1;
   --muted: #b9ae9c;
@@ -38,15 +50,12 @@ body {
   position: relative;
 }
 
-/* Lightweight local texture — no external request */
+/* Lightweight local grain texture — no external request */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(
-    rgba(201, 162, 77, 0.06) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(rgba(201, 162, 77, 0.06) 1px, transparent 1px);
   background-size: 3px 3px;
   opacity: 0.4;
   pointer-events: none;
@@ -67,23 +76,259 @@ h6 {
   font-style: italic;
 }
 
-.text-gold-gradient {
+/* ---------- Gold metallic text ---------- */
+
+.text-gold-gradient,
+.gold-metal-text {
   background: var(--gold-metallic);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
 }
 
+.gold-metal-text-shimmer {
+  background: var(--gold-metallic);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 6s linear infinite;
+}
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
 .border-gold-gradient {
-  border-image: var(--gold-metallic);
+  border-image: var(--gold-metallic-soft);
   border-image-slice: 1;
 }
 
-/* Arch-shaped image frame echoing the logo's mihrab arch */
-.arch-frame {
-  border-radius: 999px 999px 0 0;
+/* ---------- Gold buttons ---------- */
+
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--gold-metallic);
+  background-size: 200% auto;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 245, 200, 0.4) inset,
+    0 2px 0 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 24px -6px rgba(201, 162, 77, 0.55);
+  transition: background-position 0.6s ease, transform 0.25s ease, box-shadow 0.25s ease;
   overflow: hidden;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.btn-gold:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 245, 200, 0.5) inset,
+    0 2px 0 0 rgba(255, 255, 255, 0.3) inset,
+    0 12px 32px -6px rgba(201, 162, 77, 0.75);
+}
+
+.btn-gold:hover::after {
+  opacity: 1;
+  transform: translateX(120%);
+  transition: transform 0.9s ease, opacity 0.9s ease;
+}
+
+.btn-outline-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(201, 162, 77, 0.55);
+  color: var(--ivory);
+  background: rgba(201, 162, 77, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.btn-outline-gold:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 0 24px -4px rgba(230, 199, 122, 0.55);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold:hover {
+    transform: none;
+  }
+  .btn-outline-gold:hover {
+    transform: none;
+  }
+  .gold-metal-text-shimmer {
+    animation: none;
+  }
+}
+
+/* ---------- Ornate cards ---------- */
+
+.card-ornate {
+  position: relative;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px rgba(201, 162, 77, 0.06) inset;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-ornate:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 199, 122, 0.55);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 0 32px -6px rgba(201, 162, 77, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-ornate:hover {
+    transform: none;
+  }
+}
+
+.card-ornate .card-media img,
+.card-ornate .card-media {
+  transition: transform 0.6s ease;
+}
+
+.card-ornate:hover .card-media img {
+  transform: scale(1.05);
+}
+
+/* ---------- Arch frame (double gold border + inner glow) ---------- */
+
+.arch-frame {
+  position: relative;
+  border-radius: 999px 999px 4px 4px;
+  overflow: hidden;
+}
+
+.arch-frame-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 4px 4px;
+  border: 2px solid var(--gold-deep);
+  box-shadow:
+    0 0 0 6px rgba(11, 9, 8, 0.9),
+    0 0 0 8px rgba(201, 162, 77, 0.35),
+    inset 0 0 28px rgba(230, 199, 122, 0.25),
+    0 0 40px -6px rgba(201, 162, 77, 0.5);
+  pointer-events: none;
+}
+
+/* ---------- Round gold-ringed "plate" frame for dish photos ---------- */
+
+.plate-frame {
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.plate-frame-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--gold-deep);
+  box-shadow:
+    0 0 0 4px rgba(11, 9, 8, 0.95),
+    0 0 0 6px rgba(201, 162, 77, 0.4),
+    inset 0 0 20px rgba(230, 199, 122, 0.25),
+    0 6px 24px -6px rgba(201, 162, 77, 0.55);
+  pointer-events: none;
+}
+
+/* ---------- Jali lattice background ---------- */
+
+.bg-jali {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C9A24D' stroke-width='1'%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z'/%3E%3Ccircle cx='32' cy='32' r='14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  opacity: 0.05;
+}
+
+.bg-jali-strong {
+  opacity: 0.08;
+}
+
+/* ---------- Gold seals (price badges, kids/under-5) ---------- */
+
+.gold-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--gold-metallic);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 3px rgba(11, 9, 8, 1),
+    0 0 0 4px rgba(201, 162, 77, 0.45),
+    0 6px 20px -4px rgba(201, 162, 77, 0.5);
+}
+
+/* ---------- Radial burgundy glows ---------- */
+
+.glow-burgundy {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--burgundy-glow) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+/* ---------- Scalloped section divider edge ---------- */
+
+.scallop-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-repeat: repeat-x;
+  background-size: 36px 18px;
+  pointer-events: none;
+}
+
+.scallop-edge-top {
+  top: -1px;
+  background-image: radial-gradient(circle at 18px 18px, transparent 17px, var(--ink) 18px);
+}
+
+.scallop-edge-bottom {
+  bottom: -1px;
+  transform: rotate(180deg);
+  background-image: radial-gradient(circle at 18px 18px, transparent 17px, var(--ink) 18px);
 }
 
 ::-webkit-scrollbar {

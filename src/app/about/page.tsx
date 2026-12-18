@@ -1,9 +1,11 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
+import ArchFrame from "@/components/ornaments/ArchFrame";
 
 export const metadata: Metadata = {
   title: "Our Story — Pure Indian Cuisine Las Vegas",
@@ -17,9 +19,9 @@ export default function AboutPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14 grid md:grid-cols-2 gap-10 items-center">
+      <PageHero eyebrow="Under New Ownership Since December 2025" title="Our Story" />
+      <section className="container mx-auto px-4 pt-10 pb-14 grid md:grid-cols-2 gap-10 items-center">
         <div>
-          <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">Our Story</h1>
           <div className="font-montserrat text-ivory/90 space-y-4">
             <p>
               Pure Indian Cuisine has served Las Vegas for years at {site.legalAddress}. {site.ownershipNote} —
@@ -40,21 +42,23 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="relative aspect-[4/3] arch-frame">
-          <Image
-            src={media.diningRoom[0].src}
-            alt={media.diningRoom[0].alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        </div>
+        <ArchFrame>
+          <div className="relative aspect-[4/3]">
+            <Image
+              src={media.diningRoom[0].src}
+              alt={media.diningRoom[0].alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+        </ArchFrame>
       </section>
 
       {/* Team/chef: hidden until real photos exist — TODO(Sharan) */}
       {media.team.chef && (
         <section className="container mx-auto px-4 pb-14">
-          <h2 className="font-cinzel text-2xl text-ivory mb-6">Our Team</h2>
+          <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-6">Our Team</h2>
         </section>
       )}
 

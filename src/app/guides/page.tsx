@@ -1,8 +1,10 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
+import CornerFlourish from "@/components/ornaments/CornerFlourish";
 
 export const metadata: Metadata = {
   title: "Guides — Pure Indian Cuisine Las Vegas",
@@ -21,12 +23,17 @@ export default function GuidesPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-8">Guides</h1>
+      <PageHero eyebrow="Dining Tips" title="Guides" />
+      <section className="container mx-auto px-4 pt-10 pb-14">
         <div className="grid sm:grid-cols-3 gap-5">
           {guides.map((g) => (
-            <Link key={g.href} href={g.href} className="border border-line rounded-sm p-6 bg-ink-2 hover:border-gold/60 transition-colors">
-              <h2 className="font-cinzel text-lg text-gold">{g.title}</h2>
+            <Link
+              key={g.href}
+              href={g.href}
+              className="card-ornate relative p-6 bg-ink-2"
+            >
+              <CornerFlourish corner="top-left" size={20} />
+              <h2 className="font-cinzel text-lg gold-metal-text font-bold">{g.title}</h2>
             </Link>
           ))}
         </div>

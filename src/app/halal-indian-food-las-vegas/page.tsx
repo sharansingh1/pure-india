@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { halalItems } from "@/data/menu";
@@ -26,22 +27,19 @@ export default function HalalPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          Halal Indian Food in Las Vegas
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-10">
-          All meat served at Pure Indian Cuisine is halal — from our curries and tandoori grills
-          to our daily lunch buffet and Mediterranean kabobs.
-        </p>
-
-        <h2 className="font-cinzel text-2xl text-ivory mb-5">Halal Dishes on Our Menu</h2>
+      <PageHero
+        eyebrow="Halal Certified Meats"
+        title="Halal Indian Food in Las Vegas"
+        subtitle="From our curries and tandoori grills to our daily lunch buffet and Mediterranean kabobs."
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
+        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Halal Dishes on Our Menu</h2>
         <div className="grid sm:grid-cols-2 gap-4 mb-10">
           {dishes.map((d) => (
-            <div key={d.slug} className="border border-line rounded-sm p-4 bg-ink-2">
+            <div key={d.slug} className="card-ornate p-4 bg-ink-2">
               <div className="flex justify-between font-montserrat text-ivory">
                 <span>{d.name}</span>
-                <span className="text-gold-bright">{d.price}</span>
+                <span className="gold-metal-text font-semibold">{d.price}</span>
               </div>
               <div className="mt-1.5">
                 <DishBadges {...d} />

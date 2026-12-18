@@ -3,11 +3,13 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import InquiryForm from "@/components/InquiryForm";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { SecondaryLink } from "@/components/ui/CTAButtons";
+import ArchFrame from "@/components/ornaments/ArchFrame";
 
 export const metadata: Metadata = {
   title: "The Royal Lounge — Private Lounge with Strip Views",
@@ -24,15 +26,12 @@ export default function LoungePage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-4">
-          The Royal Lounge — Private Lounge with Strip Views
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-6">
-          A private, intimate space perfect for parties of up to {lounge.capacity} guests, with
-          Strip views, multiple TVs, and a full sound &amp; lighting system.
-        </p>
-
+      <PageHero
+        eyebrow="Intimate · Private · Strip Views"
+        title="The Royal Lounge — Private Lounge with Strip Views"
+        subtitle={`A private, intimate space perfect for parties of up to ${lounge.capacity} guests.`}
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
         <p className="font-montserrat text-gold-bright max-w-2xl mb-6">
           Hookah is available in the lounge (Royal Hookah Lounge, {lounge.address.split(",")[1]?.trim()}).
         </p>
@@ -50,11 +49,13 @@ export default function LoungePage() {
           <p className="font-montserrat text-muted mb-8">{lounge.agePolicy}</p>
         )}
 
-        <div className="grid sm:grid-cols-2 gap-3 mb-12">
+        <div className="grid sm:grid-cols-2 gap-5 mb-12">
           {[...media.lounge.gallerySafe, ...media.lounge.galleryFull].map((g, i) => (
-            <div key={i} className="relative aspect-[4/3] rounded-sm overflow-hidden">
-              <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-            </div>
+            <ArchFrame key={i} rounded={false}>
+              <div className="relative aspect-[4/3]">
+                <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+              </div>
+            </ArchFrame>
           ))}
         </div>
 
@@ -64,7 +65,7 @@ export default function LoungePage() {
         </div>
 
         <div className="max-w-xl">
-          <h2 className="font-cinzel text-2xl text-ivory mb-5">Book a Private Party</h2>
+          <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Book a Private Party</h2>
           <InquiryForm type="event" prefillSpace="Lounge" />
         </div>
       </section>

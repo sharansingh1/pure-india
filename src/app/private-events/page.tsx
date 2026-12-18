@@ -1,9 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import InquiryForm from "@/components/InquiryForm";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
+import CornerFlourish from "@/components/ornaments/CornerFlourish";
 
 export const metadata: Metadata = {
   title: "Private Events & Party Venues in Las Vegas",
@@ -44,22 +46,27 @@ export default function PrivateEventsPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-8">
-          Private Events &amp; Party Venues in Las Vegas
-        </h1>
-
+      <PageHero
+        eyebrow="Three Spaces, One Royal Standard"
+        title="Private Events & Party Venues in Las Vegas"
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
         <div className="grid md:grid-cols-3 gap-5 mb-14">
           {spaces.map((s) => (
-            <Link key={s.name} href={s.href} className="border border-line rounded-sm p-6 bg-ink-2 hover:border-gold/60 transition-colors">
-              <h2 className="font-cinzel text-xl text-gold mb-2">{s.name}</h2>
+            <Link
+              key={s.name}
+              href={s.href}
+              className="card-ornate relative p-6 bg-ink-2"
+            >
+              <CornerFlourish corner="top-left" size={20} />
+              <h2 className="font-cinzel text-xl gold-metal-text font-bold mb-2">{s.name}</h2>
               <p className="font-montserrat text-ivory text-sm mb-1">{s.capacity}</p>
               <p className="font-montserrat text-muted text-sm">{s.detail}</p>
             </Link>
           ))}
         </div>
 
-        <h2 className="font-cinzel text-2xl text-ivory mb-5">Event Types</h2>
+        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Event Types</h2>
         <div className="flex flex-wrap gap-4 mb-14">
           {eventTypes.map((e) => (
             <Link
@@ -73,7 +80,7 @@ export default function PrivateEventsPage() {
         </div>
 
         {/* TODO(Sharan): confirm each process step before publishing */}
-        <h2 className="font-cinzel text-2xl text-ivory mb-5">How It Works</h2>
+        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">How It Works</h2>
         <ol className="grid sm:grid-cols-4 gap-4 mb-14 font-montserrat text-sm">
           {["Send an inquiry", "We call you within 24 hours", "Tour & menu tasting", "Celebrate"].map((step, i) => (
             <li key={step} className="border border-line rounded-sm p-5 bg-ink-2 text-ivory">
@@ -84,7 +91,7 @@ export default function PrivateEventsPage() {
         </ol>
 
         <div id="restaurant-buyout" className="max-w-xl">
-          <h2 className="font-cinzel text-2xl text-ivory mb-5">Send an Inquiry</h2>
+          <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Send an Inquiry</h2>
           <InquiryForm type="event" />
         </div>
       </section>

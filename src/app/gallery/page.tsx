@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import GalleryPageContent from "./GalleryPageContent";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { galleryImages } from "@/data/gallery";
 import { site } from "@/config/site";
@@ -38,10 +39,10 @@ export default async function GalleryPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <div className="container mx-auto px-4 pb-6">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory">Gallery</h1>
+      <PageHero eyebrow="A Glimpse Inside" title="Gallery" />
+      <div className="pt-10">
+        <GalleryPageContent images={images} />
       </div>
-      <GalleryPageContent images={images} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

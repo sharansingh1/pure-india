@@ -1,11 +1,13 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { CallButton, SecondaryLink } from "@/components/ui/CTAButtons";
+import ArchFrame from "@/components/ornaments/ArchFrame";
 
 export const metadata: Metadata = {
   title: "Las Vegas Restaurant With Airport View | Pure Indian Cuisine",
@@ -28,19 +30,23 @@ export default function AirportViewPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          A Las Vegas Restaurant With an Airport View
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-8">{site.view}</p>
-
-        <div className="grid sm:grid-cols-2 gap-4 mb-10">
-          <div className="relative aspect-[4/3] arch-frame">
-            <Image src={media.viewDay.src} alt={media.viewDay.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-          </div>
-          <div className="relative aspect-[4/3] arch-frame">
-            <Image src={media.viewNight.src} alt={media.viewNight.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-          </div>
+      <PageHero
+        eyebrow="Runway & Strip Views"
+        title="A Las Vegas Restaurant With an Airport View"
+        subtitle={site.view}
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
+        <div className="grid sm:grid-cols-2 gap-6 mb-10">
+          <ArchFrame>
+            <div className="relative aspect-[4/3]">
+              <Image src={media.viewDay.src} alt={media.viewDay.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+            </div>
+          </ArchFrame>
+          <ArchFrame>
+            <div className="relative aspect-[4/3]">
+              <Image src={media.viewNight.src} alt={media.viewNight.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+            </div>
+          </ArchFrame>
         </div>
 
         <div className="flex flex-wrap gap-4 mb-14">

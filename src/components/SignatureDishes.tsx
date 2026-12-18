@@ -1,59 +1,72 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { findSignatureDishes } from "@/data/menu";
 import { DishBadges } from "@/components/ui/Badge";
 import { OrderButton } from "@/components/ui/CTAButtons";
+import Eyebrow from "./ornaments/Eyebrow";
+import SectionDivider from "./ornaments/SectionDivider";
 
 export default function SignatureDishes() {
   const dishes = findSignatureDishes(site.signatureDishSlugs);
 
   return (
-    <section className="py-20 bg-ink-2">
+    <section className="relative py-20 bg-ink-2 overflow-hidden">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <p className="text-gold text-xs tracking-[0.3em] uppercase mb-3 font-montserrat">
-            Fan Favorites
-          </p>
-          <h2 className="font-cinzel text-3xl md:text-5xl text-ivory">Signature Dishes</h2>
+        <div className="text-center mb-14">
+          <Eyebrow className="mb-3">Fan Favorites</Eyebrow>
+          <h2 className="font-cinzel text-3xl md:text-5xl gold-metal-text font-bold">
+            Signature Dishes
+          </h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {dishes.map((dish) => {
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
+          {dishes.map((dish, i) => {
             const asset = media.dishes[dish.slug ?? ""];
             return (
-              <Link
+              <motion.div
                 key={dish.slug}
-                href={`/menu#${dish.slug}`}
-                className="group block rounded-sm overflow-hidden border border-line bg-ink hover:border-gold/50 transition-colors"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.08 }}
               >
-                {asset && (
-                  <div className="relative aspect-[4/5] arch-frame">
-                    <Image
-                      src={asset.src}
-                      alt={asset.alt}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                    />
-                  </div>
-                )}
-                <div className="p-4">
-                  <h3 className="font-cinzel text-base text-ivory group-hover:text-gold transition-colors">
+                <Link href={`/menu#${dish.slug}`} className="group flex flex-col items-center text-center">
+                  {asset && (
+                    <div className="relative w-full max-w-[180px] aspect-square mb-4">
+                      <div className="plate-frame relative w-full h-full">
+                        <Image
+                          src={asset.src}
+                          alt={asset.alt}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
+                          sizes="180px"
+                        />
+                      </div>
+                      <div className="plate-frame-border" />
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 gold-seal px-3 py-1 text-[11px] font-montserrat font-bold whitespace-nowrap">
+                        {dish.price}
+                      </div>
+                    </div>
+                  )}
+                  <h3 className="font-cinzel text-base text-ivory group-hover:text-gold-bright transition-colors mt-2">
                     {dish.name}
                   </h3>
-                  <p className="text-gold-bright font-montserrat mt-1">{dish.price}</p>
-                  <div className="mt-2">
+                  <div className="mt-2 flex justify-center">
                     <DishBadges {...dish} />
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
 
-        <div className="text-center mt-12">
+        <SectionDivider className="mt-14 mb-8" />
+        <div className="text-center">
           <OrderButton page="home-signature-dishes" />
         </div>
       </div>

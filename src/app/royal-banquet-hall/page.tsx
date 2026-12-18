@@ -2,8 +2,15 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import InquiryForm from "@/components/InquiryForm";
+import Section from "@/components/ui/Section";
+import StatsBand from "@/components/StatsBand";
+import ArchFrame from "@/components/ornaments/ArchFrame";
+import CornerFlourish from "@/components/ornaments/CornerFlourish";
+import Eyebrow from "@/components/ornaments/Eyebrow";
+import SectionDivider from "@/components/ornaments/SectionDivider";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { eventVenueSchema } from "@/lib/schema";
 import { site } from "@/config/site";
@@ -32,68 +39,94 @@ export default function RoyalBanquetHallPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-10">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-4">
-          Royal Banquet Hall — Las Vegas Event Venue for up to {hall.capacity} Guests
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-8">
-          {hall.size}, up to {hall.capacity} guests, a stage, backstage rooms, full sound and
-          lighting, and its own full bar.
-        </p>
+      <PageHero
+        eyebrow="Weddings · Galas · Corporate · Celebrations"
+        title={`Royal Banquet Hall — Las Vegas Event Venue for up to ${hall.capacity} Guests`}
+        subtitle={`${hall.size}, a stage, backstage rooms, full sound and lighting, and its own full bar.`}
+      />
 
-        <div className="grid sm:grid-cols-3 gap-4 mb-10 font-montserrat text-sm">
-          {[hall.size, `${hall.capacity} guests`, ...hall.features.slice(0, 4)].map((f) => (
-            <div key={f} className="border border-line rounded-sm p-4 text-center bg-ink-2 text-ivory">
-              {f}
+      <StatsBand
+        stats={[
+          { value: hall.capacity, suffix: "", label: "Guests" },
+          { value: 10000, label: "Sq Ft" },
+          { text: "Stage & Backstage", label: "Performance Space" },
+          { text: "Full Bar", label: "Inside the Hall" },
+        ]}
+      />
+
+      <Section variant="ink">
+        <div className="container mx-auto px-4">
+          <div className="grid sm:grid-cols-3 gap-5 mb-16">
+            {media.banquet.gallery.map((g, i) => (
+              <ArchFrame key={i} rounded={false}>
+                <div className="relative aspect-[4/3]">
+                  <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+                </div>
+              </ArchFrame>
+            ))}
+          </div>
+
+          <div className="text-center mb-10">
+            <Eyebrow className="mb-3">Perfect For</Eyebrow>
+            <h2 className="font-cinzel text-2xl md:text-3xl gold-metal-text font-bold">Good For</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-16 font-montserrat">
+            {hall.goodFor.map((g) => (
+              <div
+                key={g}
+                className="relative flex items-center gap-3 border border-line rounded-sm p-4 bg-ink-2 text-ivory hover:border-gold/40 transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rotate-45 bg-gold shrink-0" />
+                {g}
+              </div>
+            ))}
+          </div>
+
+          <p className="font-montserrat text-muted max-w-2xl mx-auto text-center mb-16">
+            In-house Indian &amp; Mediterranean catering with custom menus for your event, and
+            flexible layout and seating to match your guest count.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-16">
+            <Link
+              href="/lounge"
+              className="card-ornate relative p-6 bg-ink-2"
+            >
+              <CornerFlourish corner="top-left" size={20} />
+              <h3 className="font-cinzel text-lg gold-metal-text font-bold mb-1">Smaller Party?</h3>
+              <p className="text-muted font-montserrat text-sm">
+                The Royal Lounge fits {site.spaces.royalLounge.capacity} guests for an intimate
+                private party.
+              </p>
+            </Link>
+            <Link
+              href="/private-events"
+              className="card-ornate relative p-6 bg-ink-2"
+            >
+              <CornerFlourish corner="top-left" size={20} />
+              <h3 className="font-cinzel text-lg gold-metal-text font-bold mb-1">
+                Prefer the Restaurant?
+              </h3>
+              <p className="text-muted font-montserrat text-sm">
+                Book the restaurant with runway views for a private dinner.
+              </p>
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4 mb-16">
+            <CallButton label={`Call Events: ${site.phoneEvents}`} />
+          </div>
+
+          <div className="max-w-xl mx-auto">
+            <div className="text-center mb-5">
+              <Eyebrow className="mb-3">Let's Plan</Eyebrow>
+              <h2 className="font-cinzel text-2xl gold-metal-text font-bold">Send an Inquiry</h2>
+              <SectionDivider className="mt-4" />
             </div>
-          ))}
+            <InquiryForm type="event" prefillSpace="Banquet Hall" />
+          </div>
         </div>
-
-        <div className="grid sm:grid-cols-3 gap-3 mb-12">
-          {media.banquet.gallery.map((g, i) => (
-            <div key={i} className="relative aspect-[4/3] rounded-sm overflow-hidden">
-              <Image src={g.src} alt={g.alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
-            </div>
-          ))}
-        </div>
-
-        <h2 className="font-cinzel text-2xl text-ivory mb-3">Good For</h2>
-        <ul className="grid sm:grid-cols-2 gap-2 font-montserrat text-muted mb-10 list-disc list-inside">
-          {hall.goodFor.map((g) => (
-            <li key={g}>{g}</li>
-          ))}
-        </ul>
-
-        <p className="font-montserrat text-muted max-w-2xl mb-10">
-          In-house Indian &amp; Mediterranean catering with custom menus for your event, and
-          flexible layout and seating to match your guest count.
-        </p>
-
-        <div className="grid sm:grid-cols-2 gap-5 max-w-2xl mb-12">
-          <Link href="/lounge" className="border border-line rounded-sm p-6 bg-ink-2 hover:border-gold/60 transition-colors">
-            <h3 className="font-cinzel text-lg text-gold mb-1">Smaller Party?</h3>
-            <p className="text-muted font-montserrat text-sm">
-              The Royal Lounge fits {site.spaces.royalLounge.capacity} guests for an intimate private
-              party.
-            </p>
-          </Link>
-          <Link href="/private-events" className="border border-line rounded-sm p-6 bg-ink-2 hover:border-gold/60 transition-colors">
-            <h3 className="font-cinzel text-lg text-gold mb-1">Prefer the Restaurant?</h3>
-            <p className="text-muted font-montserrat text-sm">
-              Book the restaurant with runway views for a private dinner.
-            </p>
-          </Link>
-        </div>
-
-        <div className="flex flex-wrap gap-4 mb-14">
-          <CallButton label={`Call Events: ${site.phoneEvents}`} />
-        </div>
-
-        <div className="max-w-xl">
-          <h2 className="font-cinzel text-2xl text-ivory mb-5">Send an Inquiry</h2>
-          <InquiryForm type="event" prefillSpace="Banquet Hall" />
-        </div>
-      </section>
+      </Section>
 
       <FAQSection items={faqs} title="Royal Banquet Hall FAQ" />
 

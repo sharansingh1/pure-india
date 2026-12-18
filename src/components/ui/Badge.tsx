@@ -1,19 +1,20 @@
 const BADGES = {
-  veg: { label: "Veg", className: "bg-emerald-900/40 text-emerald-300 border-emerald-700/40" },
-  vegan: { label: "Vegan", className: "bg-emerald-950/40 text-emerald-200 border-emerald-800/40" },
-  halal: { label: "Halal", className: "bg-gold/10 text-gold-bright border-gold/30" },
-  spicy: { label: "Spicy", className: "bg-burgundy/30 text-red-300 border-burgundy/50" },
-  signature: { label: "Signature", className: "bg-gold/20 text-gold border-gold/50" },
+  veg: { label: "Veg", dot: "bg-emerald-400" },
+  vegan: { label: "Vegan", dot: "bg-emerald-300" },
+  halal: { label: "Halal", dot: "bg-gold" },
+  spicy: { label: "Spicy", dot: "bg-red-400" },
+  signature: { label: "Signature", dot: "bg-gold-bright" },
 } as const;
 
 export type BadgeKind = keyof typeof BADGES;
 
+// Tiny gold-outline pill — a small colored dot carries the meaning,
+// everything else stays in the same restrained gold system.
 export default function Badge({ kind }: { kind: BadgeKind }) {
   const b = BADGES[kind];
   return (
-    <span
-      className={`inline-block text-[10px] uppercase tracking-wide font-montserrat font-semibold px-2 py-0.5 rounded-full border ${b.className}`}
-    >
+    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wide font-montserrat font-semibold px-2.5 py-0.5 rounded-full border border-gold/40 text-gold-bright bg-black/30">
+      <span className={`w-1.5 h-1.5 rounded-full ${b.dot}`} />
       {b.label}
     </span>
   );

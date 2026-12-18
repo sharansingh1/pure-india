@@ -7,10 +7,17 @@ import FAQSection from "@/components/FAQSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { OrderButton, SecondaryLink, CallButton } from "@/components/ui/CTAButtons";
+import ImageCard from "@/components/ui/ImageCard";
+import Section from "@/components/ui/Section";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { homeFaqItems } from "@/data/faq";
 import { restaurantSchema } from "@/lib/schema";
+import ArchFrame from "@/components/ornaments/ArchFrame";
+import Eyebrow from "@/components/ornaments/Eyebrow";
+import SectionDivider from "@/components/ornaments/SectionDivider";
+import GoldSeal from "@/components/ornaments/GoldSeal";
+import PlaneSilhouette from "@/components/ornaments/PlaneSilhouette";
 
 export const metadata: Metadata = {
   title: "Indian & Mediterranean Restaurant Las Vegas | Airport View",
@@ -41,62 +48,101 @@ export default function Home() {
       />
 
       {/* Three quick paths */}
-      <section className="py-16 bg-ink">
+      <Section variant="ink">
         <div className="container mx-auto px-4 grid md:grid-cols-3 gap-6">
-          {[
-            { title: "Lunch Buffet", desc: `${site.lunchBuffet.time}, daily`, href: "/buffet" },
-            { title: "Order for Pickup/Delivery", desc: "Best prices ordering direct", href: "/order" },
-            { title: "Host an Event", desc: "Banquet hall, lounge & catering", href: "/private-events" },
-          ].map((c) => (
-            <Link
-              key={c.href}
-              href={c.href}
-              className="group border border-line rounded-sm p-8 text-center hover:border-gold/60 transition-colors bg-ink-2"
-            >
-              <h3 className="font-cinzel text-xl text-ivory group-hover:text-gold transition-colors">
-                {c.title}
-              </h3>
-              <p className="text-muted font-montserrat mt-2">{c.desc}</p>
-            </Link>
-          ))}
+          <ImageCard
+            href="/buffet"
+            title="Lunch Buffet"
+            desc={`${site.lunchBuffet.time}, daily`}
+            imageSrc={media.buffet.spread.src}
+            imageAlt={media.buffet.spread.alt}
+            index={0}
+          />
+          <ImageCard
+            href="/order"
+            title="Order for Pickup/Delivery"
+            desc="Best prices ordering direct"
+            imageSrc={media.dishes["butter-chicken"].src}
+            imageAlt={media.dishes["butter-chicken"].alt}
+            index={1}
+          />
+          <ImageCard
+            href="/private-events"
+            title="Host an Event"
+            desc="Banquet hall, lounge & catering"
+            imageSrc={media.banquet.gallery[0].src}
+            imageAlt={media.banquet.gallery[0].alt}
+            index={2}
+          />
         </div>
-      </section>
+      </Section>
 
       {/* Lunch buffet band */}
-      <section className="py-16 bg-burgundy-deep">
+      <Section variant="burgundy">
         <div className="container mx-auto px-4 text-center max-w-3xl">
-          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">Lunch Buffet</h2>
-          <p className="font-accent text-xl text-gold-bright mb-6">
-            Lunch Buffet, every day {site.lunchBuffet.time}. ${site.lunchBuffet.adultPrice}. Kids{" "}
-            {site.lunchBuffet.kidsAges} ${site.lunchBuffet.kidsPrice}. Under 5 eat free.
-          </p>
+          <Eyebrow className="mb-4">Daily Lunch Buffet</Eyebrow>
+          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-8">
+            Lunch Buffet, Every Day {site.lunchBuffet.time}
+          </h2>
+
+          <div className="relative border border-gold/30 rounded-sm px-8 py-10 bg-black/20 mb-8">
+            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-burgundy-deep px-4">
+              <SectionDivider />
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-10">
+              <div>
+                <div className="gold-metal-text-shimmer font-cinzel text-6xl md:text-7xl font-bold leading-none">
+                  ${site.lunchBuffet.adultPrice}
+                </div>
+                <p className="text-ivory/70 font-montserrat text-xs uppercase tracking-widest mt-2">
+                  Adult
+                </p>
+              </div>
+              <GoldSeal size={88}>
+                <span className="font-cinzel font-bold text-xl leading-none">
+                  ${site.lunchBuffet.kidsPrice}
+                </span>
+                <span className="text-[9px] uppercase tracking-wide font-montserrat">
+                  Kids {site.lunchBuffet.kidsAges}
+                </span>
+              </GoldSeal>
+              <GoldSeal size={76}>
+                <span className="font-cinzel font-bold text-base leading-none">Free</span>
+                <span className="text-[9px] uppercase tracking-wide font-montserrat">Under 5</span>
+              </GoldSeal>
+            </div>
+          </div>
+
           <p className="text-ivory/80 font-montserrat mb-8">
             Rotating curries, tandoori, biryani, fresh naan, desserts and Mediterranean favorites —
             rotates daily.
           </p>
           <SecondaryLink href="/buffet" label="See the Buffet" />
         </div>
-      </section>
+      </Section>
 
       <SignatureDishes />
 
       {/* The View */}
-      <section className="py-20 bg-ink">
-        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
-          <div className="relative aspect-[4/3] arch-frame order-2 md:order-1">
-            <Image
-              src={media.viewNight.src}
-              alt={media.viewNight.alt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
+      <Section variant="ink">
+        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+          <div className="order-2 md:order-1">
+            <ArchFrame className="max-w-md mx-auto">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={media.viewNight.src}
+                  alt={media.viewNight.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <PlaneSilhouette className="top-[30%] left-0" />
+              </div>
+            </ArchFrame>
           </div>
           <div className="order-1 md:order-2">
-            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-3 font-montserrat">
-              The View
-            </p>
-            <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">
+            <Eyebrow className="mb-3 justify-start">The View</Eyebrow>
+            <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold mb-4">
               Runway on One Side, the Strip on the Other
             </h2>
             <p className="text-muted font-montserrat leading-relaxed mb-6">{site.view}</p>
@@ -106,63 +152,80 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Indian + Mediterranean split */}
-      <section className="py-20 bg-ink-2">
+      <Section variant="ink-jali">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-10">
+          <Eyebrow className="mb-3">Two Cuisines</Eyebrow>
+          <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold mb-10">
             Indian &amp; Mediterranean, Under One Roof
           </h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <Link href="/menu#non-veg-curry" className="border border-line rounded-sm p-8 hover:border-gold/60 transition-colors bg-ink">
-              <h3 className="font-cinzel text-xl text-gold mb-2">Indian</h3>
-              <p className="text-muted font-montserrat">
-                Butter chicken, tandoori, biryani and fresh naan from our tandoor.
-              </p>
-            </Link>
-            <Link href="/mediterranean-grill-las-vegas" className="border border-line rounded-sm p-8 hover:border-gold/60 transition-colors bg-ink">
-              <h3 className="font-cinzel text-xl text-gold mb-2">Mediterranean</h3>
-              <p className="text-muted font-montserrat">
-                Kabobs, chicken shawarma, falafel, hummus and Greek salad.
-              </p>
-            </Link>
+            <ImageCard
+              href="/menu#non-veg-curry"
+              title="Indian"
+              desc="Butter chicken, tandoori, biryani and fresh naan from our tandoor."
+              imageSrc={media.dishes["chicken-biryani"].src}
+              imageAlt={media.dishes["chicken-biryani"].alt}
+              aspect="aspect-[16/10]"
+              index={0}
+            />
+            <ImageCard
+              href="/mediterranean-grill-las-vegas"
+              title="Mediterranean"
+              desc="Kabobs, chicken shawarma, falafel, hummus and Greek salad."
+              imageSrc={media.mediterranean["chicken-shawarma-platter"].src}
+              imageAlt={media.mediterranean["chicken-shawarma-platter"].alt}
+              aspect="aspect-[16/10]"
+              index={1}
+            />
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Events teaser */}
-      <section className="py-20 bg-ink">
+      <Section variant="ink">
         <div className="container mx-auto px-4">
-          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory text-center mb-10">
-            Private Events &amp; Celebrations
-          </h2>
+          <div className="text-center mb-10">
+            <Eyebrow className="mb-3">Private Events</Eyebrow>
+            <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold">
+              Celebrate in Royal Style
+            </h2>
+          </div>
           <div className="grid md:grid-cols-3 gap-6">
-            <Link href="/royal-banquet-hall" className="border border-line rounded-sm p-8 bg-ink-2 hover:border-gold/60 transition-colors">
-              <h3 className="font-cinzel text-lg text-gold mb-2">Royal Banquet Hall</h3>
-              <p className="text-muted font-montserrat text-sm">
-                {site.spaces.royalBanquetHall.capacity} guests · {site.spaces.royalBanquetHall.size} · stage · full bar
-              </p>
-            </Link>
-            <Link href="/lounge" className="border border-line rounded-sm p-8 bg-ink-2 hover:border-gold/60 transition-colors">
-              <h3 className="font-cinzel text-lg text-gold mb-2">The Royal Lounge</h3>
-              <p className="text-muted font-montserrat text-sm">
-                {site.spaces.royalLounge.capacity} guests · private · Strip views
-              </p>
-            </Link>
-            <Link href="/private-events" className="border border-line rounded-sm p-8 bg-ink-2 hover:border-gold/60 transition-colors">
-              <h3 className="font-cinzel text-lg text-gold mb-2">Restaurant Buyout</h3>
-              <p className="text-muted font-montserrat text-sm">
-                Runway &amp; Strip views · full bar · buffet service available
-              </p>
-            </Link>
+            <ImageCard
+              href="/royal-banquet-hall"
+              title="Royal Banquet Hall"
+              desc={`${site.spaces.royalBanquetHall.capacity} guests · ${site.spaces.royalBanquetHall.size} · stage · full bar`}
+              imageSrc={media.banquet.gallery[0].src}
+              imageAlt={media.banquet.gallery[0].alt}
+              index={0}
+            />
+            <ImageCard
+              href="/lounge"
+              title="The Royal Lounge"
+              desc={`${site.spaces.royalLounge.capacity} guests · private · Strip views`}
+              imageSrc={media.lounge.gallerySafe[0].src}
+              imageAlt={media.lounge.gallerySafe[0].alt}
+              index={1}
+            />
+            <ImageCard
+              href="/private-events"
+              title="Restaurant Buyout"
+              desc="Runway & Strip views · full bar · buffet service available"
+              imageSrc={media.viewNight.src}
+              imageAlt={media.viewNight.alt}
+              index={2}
+            />
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Catering teaser */}
-      <section className="py-20 bg-burgundy-deep">
+      <Section variant="burgundy">
         <div className="container mx-auto px-4 text-center max-w-2xl">
+          <Eyebrow className="mb-4">Custom Catering</Eyebrow>
           <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">Catering</h2>
           <p className="text-ivory/80 font-montserrat mb-8">
             Custom Indian catering for weddings, offices and parties — halal and vegetarian-friendly,
@@ -170,12 +233,12 @@ export default function Home() {
           </p>
           <SecondaryLink href="/catering" label="Get a Catering Quote" />
         </div>
-      </section>
+      </Section>
 
       {/* Why guests come back */}
-      <section className="py-20 bg-ink">
+      <Section variant="ink">
         <div className="container mx-auto px-4">
-          <h2 className="font-cinzel text-3xl md:text-4xl text-ivory text-center mb-10">
+          <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold text-center mb-10">
             Why Guests Come Back
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto text-center">
@@ -187,21 +250,25 @@ export default function Home() {
               "Free parking",
               "TVs for the game",
             ].map((item) => (
-              <div key={item} className="font-montserrat text-ivory">
+              <div
+                key={item}
+                className="font-montserrat text-ivory border border-line rounded-sm py-4 px-2 bg-ink-2"
+              >
                 {item}
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
       <ReviewsSection />
 
       {/* Visit */}
-      <section className="py-20 bg-ink-2">
+      <Section variant="ink-jali">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10">
           <div>
-            <h2 className="font-cinzel text-3xl text-ivory mb-4">Visit</h2>
+            <Eyebrow className="mb-3 justify-start">Visit Us</Eyebrow>
+            <h2 className="font-cinzel text-3xl gold-metal-text font-bold mb-4">Visit</h2>
             <p className="font-montserrat text-muted leading-relaxed">
               {site.legalAddress}
               <br />
@@ -216,20 +283,21 @@ export default function Home() {
             <SecondaryLink href="/contact" label="Directions & Hours" />
           </div>
         </div>
-      </section>
+      </Section>
 
       <FAQSection items={homeFaqItems} title="Common Questions" />
 
       {/* Stay in the loop */}
-      <section className="py-20 bg-ink text-center">
-        <div className="container mx-auto px-4">
-          <h2 className="font-cinzel text-3xl text-ivory mb-3">Stay in the Loop</h2>
+      <Section variant="ink">
+        <div className="container mx-auto px-4 text-center">
+          <Eyebrow className="mb-3">Newsletter</Eyebrow>
+          <h2 className="font-cinzel text-3xl gold-metal-text font-bold mb-3">Stay in the Loop</h2>
           <p className="text-muted font-montserrat mb-8">
             Get buffet updates, events and new dishes.
           </p>
           <NewsletterSignup />
         </div>
-      </section>
+      </Section>
     </main>
   );
 }

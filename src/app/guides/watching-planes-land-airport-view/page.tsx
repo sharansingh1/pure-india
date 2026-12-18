@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { articleSchema } from "@/lib/schema";
 import { site } from "@/config/site";
@@ -19,10 +20,8 @@ export default function Guide2() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <article className="container mx-auto px-4 pb-14 max-w-2xl">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          Watching Planes Land at Harry Reid While You Eat
-        </h1>
+      <PageHero eyebrow="Guide" title="Watching Planes Land at Harry Reid While You Eat" />
+      <article className="container mx-auto px-4 pt-10 pb-14 max-w-2xl">
         <p className="font-montserrat text-ivory/90 mb-4">
           <em>Short answer:</em> our dining room's floor-to-ceiling windows look directly across
           the street at Harry Reid International Airport, so you can watch planes take off and

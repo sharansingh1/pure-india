@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { faqGroups } from "@/data/faq";
@@ -19,10 +20,8 @@ export default function FAQPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <div className="container mx-auto px-4 pb-6">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-4">
-          Frequently Asked Questions
-        </h1>
+      <PageHero eyebrow="Everything You Need to Know" title="Frequently Asked Questions" />
+      <div className="container mx-auto px-4 pt-10 pb-6">
         <div className="flex flex-wrap gap-4 mb-6">
           <OrderButton page="faq" />
           <SecondaryLink href="/contact" label="Contact Us" />

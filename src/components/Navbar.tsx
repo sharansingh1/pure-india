@@ -24,6 +24,26 @@ const navLinks = [
   { name: "Contact", href: "/contact" },
 ];
 
+function NavLink({ name, href, active }: { name: string; href: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={`relative font-montserrat text-xs tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 hover:text-gold pb-1 ${
+        active ? "text-gold" : "text-muted"
+      }`}
+    >
+      {name}
+      {active && (
+        <span className="absolute -bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1">
+          <span className="h-px w-3 bg-gold" />
+          <span className="w-1 h-1 rotate-45 bg-gold" />
+          <span className="h-px w-3 bg-gold" />
+        </span>
+      )}
+    </Link>
+  );
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -43,26 +63,27 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
           scrolled
-            ? "bg-ink/90 backdrop-blur-md py-3 shadow-lg border-b border-line h-16"
-            : "bg-transparent py-5 h-20"
+            ? "bg-black/80 backdrop-blur-md py-3 h-16 border-gold/25 shadow-[0_4px_30px_-10px_rgba(201,162,77,0.35)]"
+            : "bg-gradient-to-b from-black/40 to-transparent py-5 h-20 border-transparent"
         }`}
       >
-        <div className="container mx-auto px-4 flex justify-between items-center h-full">
+        <div className="container mx-auto px-4 flex justify-between items-center h-full gap-4">
           <Link
             href="/"
             aria-label="Pure Indian Cuisine — home"
-            className={`relative z-50 group transition-opacity duration-300 ${
+            className={`relative z-50 group shrink-0 transition-opacity duration-300 ${
               isOpen ? "opacity-0 lg:opacity-100" : "opacity-100"
             }`}
           >
-            <span className="font-cinzel text-xl md:text-2xl font-bold text-ivory tracking-widest group-hover:text-gold transition-colors duration-300">
-              PURE <span className="text-gold-gradient">INDIAN CUISINE</span>
+            <span className="font-cinzel text-base sm:text-xl md:text-2xl font-bold tracking-widest whitespace-nowrap">
+              <span className="text-ivory group-hover:text-gold-bright transition-colors duration-300">PURE </span>
+              <span className="gold-metal-text">INDIAN CUISINE</span>
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) =>
               link.dropdown ? (
                 <div
@@ -73,7 +94,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className="font-montserrat text-xs tracking-[0.2em] uppercase text-muted hover:text-gold transition-colors flex items-center gap-1"
+                    className="font-montserrat text-xs tracking-[0.2em] uppercase text-muted hover:text-gold transition-colors flex items-center gap-1 whitespace-nowrap"
                   >
                     {link.name}
                     <ChevronDown size={12} />
@@ -86,12 +107,12 @@ export default function Navbar() {
                         exit={{ opacity: 0, y: -6 }}
                         className="absolute top-full left-0 pt-3 w-56"
                       >
-                        <div className="bg-ink-2 border border-line rounded-sm shadow-xl py-2">
+                        <div className="bg-ink-2 border border-gold/25 rounded-sm shadow-2xl py-2">
                           {link.dropdown.map((d) => (
                             <Link
                               key={d.href}
                               href={d.href}
-                              className="block px-4 py-2 text-xs tracking-wide text-ivory hover:text-gold hover:bg-ink transition-colors"
+                              className="block px-4 py-2 text-xs tracking-wide text-ivory hover:text-gold hover:bg-ink transition-colors whitespace-nowrap"
                             >
                               {d.name}
                             </Link>
@@ -102,20 +123,12 @@ export default function Navbar() {
                   </AnimatePresence>
                 </div>
               ) : (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`font-montserrat text-xs tracking-[0.2em] uppercase transition-colors duration-300 hover:text-gold ${
-                    pathname === link.href ? "text-gold font-medium" : "text-muted"
-                  }`}
-                >
-                  {link.name}
-                </Link>
+                <NavLink key={link.name} name={link.name} href={link.href} active={pathname === link.href} />
               )
             )}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
             <a
               href={`tel:${site.phoneMainTel}`}
               onClick={() => track("click_call", { page: pathname || "/" })}
@@ -129,7 +142,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("click_order_direct", { page: pathname || "/" })}
-              className="px-6 py-2.5 bg-gold hover:bg-gold-bright text-ink text-[10px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-300 hover:scale-105 active:scale-95"
+              className="btn-gold px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] whitespace-nowrap"
             >
               Order Online
             </a>
@@ -165,7 +178,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     className={`font-cinzel text-2xl text-ivory hover:text-gold transition-colors ${
-                      pathname === link.href ? "text-gold" : ""
+                      pathname === link.href ? "gold-metal-text" : ""
                     }`}
                     onClick={() => setIsOpen(false)}
                   >
@@ -201,7 +214,7 @@ export default function Navbar() {
                     track("click_order_direct", { page: pathname || "/" });
                     setIsOpen(false);
                   }}
-                  className="px-12 py-4 bg-gold text-ink font-cinzel font-bold text-lg uppercase tracking-widest rounded-full"
+                  className="btn-gold px-12 py-4 rounded-full font-cinzel font-bold text-lg uppercase tracking-widest"
                 >
                   Order Online
                 </a>

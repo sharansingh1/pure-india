@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
 import { orderUrlWithUtm } from "@/lib/url";
@@ -23,13 +24,12 @@ export default function OrderPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-4">
-          Order Indian Food Online — Pickup &amp; Delivery
-        </h1>
-        <p className="font-montserrat text-muted max-w-2xl mb-10">
-          Takeout &amp; delivery: {site.takeoutDeliveryHours.label}.
-        </p>
+      <PageHero
+        eyebrow="Pickup & Delivery"
+        title="Order Indian Food Online — Pickup & Delivery"
+        subtitle={`Takeout & delivery: ${site.takeoutDeliveryHours.label}.`}
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
 
         <a
           href={orderUrlWithUtm(site.orderDirectUrl, "order-page")}

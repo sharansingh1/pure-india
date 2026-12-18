@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Instagram, Facebook, Music2 } from "lucide-react";
 import { site } from "@/config/site";
 import { orderUrlWithUtm } from "@/lib/url";
+import JaliBackground from "@/components/ornaments/JaliBackground";
 
 const quickLinks = [
   { name: "Menu", href: "/menu" },
@@ -20,11 +21,13 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-ivory border-t border-line">
-      <div className="container mx-auto px-4 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <footer className="relative bg-ink text-ivory border-t border-gold/25 overflow-hidden">
+      <JaliBackground opacity={0.04} />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      <div className="container mx-auto px-4 py-14 grid grid-cols-1 md:grid-cols-4 gap-10 relative">
         <div>
           <span className="font-cinzel text-xl font-bold text-ivory">
-            PURE <span className="text-gold-gradient">INDIAN CUISINE</span>
+            PURE <span className="gold-metal-text">INDIAN CUISINE</span>
           </span>
           <p className="text-xs text-muted tracking-widest uppercase mt-2">Las Vegas</p>
           <p className="text-sm text-muted mt-4 leading-relaxed">

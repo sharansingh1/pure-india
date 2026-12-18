@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { mediterraneanItems } from "@/data/menu";
@@ -7,6 +8,7 @@ import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { OrderButton, SecondaryLink } from "@/components/ui/CTAButtons";
 import { DishBadges } from "@/components/ui/Badge";
+import ArchFrame from "@/components/ornaments/ArchFrame";
 import Image from "next/image";
 
 export const metadata: Metadata = {
@@ -28,31 +30,30 @@ export default function MediterraneanPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          Mediterranean Grill in Las Vegas
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-8">
-          Alongside our Indian menu, we serve a Mediterranean grill — chicken and lamb kabobs,
-          chicken shawarma, falafel, hummus and Greek salad.
-        </p>
-
-        <div className="relative aspect-video arch-frame max-w-2xl mb-10">
-          <Image
-            src={media.mediterranean["chicken-shawarma-platter"].src}
-            alt={media.mediterranean["chicken-shawarma-platter"].alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 672px"
-          />
-        </div>
+      <PageHero
+        eyebrow="Kabobs · Shawarma · Falafel"
+        title="Mediterranean Grill in Las Vegas"
+        subtitle="Served alongside our Indian menu."
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
+        <ArchFrame className="max-w-2xl mb-10">
+          <div className="relative aspect-video">
+            <Image
+              src={media.mediterranean["chicken-shawarma-platter"].src}
+              alt={media.mediterranean["chicken-shawarma-platter"].alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 672px"
+            />
+          </div>
+        </ArchFrame>
 
         <div className="grid sm:grid-cols-2 gap-4 mb-12">
           {dishes.map((d) => (
-            <div key={d.slug} className="border border-line rounded-sm p-4 bg-ink-2">
+            <div key={d.slug} className="card-ornate p-4 bg-ink-2">
               <div className="flex justify-between font-montserrat text-ivory">
                 <span>{d.name}</span>
-                <span className="text-gold-bright">{d.price}</span>
+                <span className="gold-metal-text font-semibold">{d.price}</span>
               </div>
               {d.description && <p className="text-muted text-sm font-montserrat mt-1">{d.description}</p>}
               <div className="mt-1.5">

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import MenuPageContent from "./MenuPageContent";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { menuSchema } from "@/lib/schema";
 import { menuItems, lunchBuffetCategory } from "@/data/menu";
@@ -19,11 +20,11 @@ export default function MenuPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <div className="container mx-auto px-4 pb-4">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory">
-          Menu — Indian &amp; Mediterranean Food in Las Vegas
-        </h1>
-      </div>
+      <PageHero
+        eyebrow="Indian & Mediterranean"
+        title="Menu — Indian & Mediterranean Food in Las Vegas"
+        subtitle="Prepared fresh, served with royal hospitality."
+      />
       <MenuPageContent />
       <script
         type="application/ld+json"

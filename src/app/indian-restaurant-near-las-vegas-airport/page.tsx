@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
@@ -26,10 +27,8 @@ export default function AirportPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          Indian Restaurant Near Las Vegas Airport
-        </h1>
+      <PageHero eyebrow="Minutes From the Terminals" title="Indian Restaurant Near Las Vegas Airport" />
+      <section className="container mx-auto px-4 pt-10 pb-14">
         <div className="font-montserrat text-ivory/90 max-w-2xl space-y-4 mb-10">
           <p>
             Pure Indian Cuisine sits directly across the street from Harry Reid International

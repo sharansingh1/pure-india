@@ -1,11 +1,15 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { OrderButton, CallButton, SecondaryLink } from "@/components/ui/CTAButtons";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
+import ArchFrame from "@/components/ornaments/ArchFrame";
+import GoldSeal from "@/components/ornaments/GoldSeal";
+import Eyebrow from "@/components/ornaments/Eyebrow";
 
 export const metadata: Metadata = {
   title: "Indian Lunch Buffet Las Vegas | Daily 11–3",
@@ -39,42 +43,51 @@ export default function BuffetPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-10">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-4">
-          Indian Lunch Buffet in Las Vegas — Daily 11 AM–3 PM
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-6">
-          Our lunch buffet runs {site.lunchBuffet.days.toLowerCase()} from {site.lunchBuffet.time}.
-          ${site.lunchBuffet.adultPrice} for adults, ${site.lunchBuffet.kidsPrice} for kids{" "}
-          {site.lunchBuffet.kidsAges}, and under 5 eat free. All meat is halal.
-        </p>
+      <PageHero
+        eyebrow="Daily 11 AM – 3 PM"
+        title="Indian Lunch Buffet in Las Vegas — Daily 11 AM–3 PM"
+        subtitle="All meat is halal. Rotating curries, tandoori, biryani and fresh naan."
+      />
+      <section className="container mx-auto px-4 pt-10 pb-10">
+        <ArchFrame className="max-w-2xl mb-10">
+          <div className="relative aspect-video">
+            <Image
+              src={media.buffet.spread.src}
+              alt={media.buffet.spread.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 672px"
+            />
+          </div>
+        </ArchFrame>
 
-        <div className="relative aspect-video arch-frame max-w-2xl mb-8">
-          <Image
-            src={media.buffet.spread.src}
-            alt={media.buffet.spread.alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 672px"
-          />
+        <div className="relative border border-gold/25 rounded-sm px-6 py-10 bg-ink-2 max-w-2xl mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-10">
+            <div className="text-center">
+              <div className="gold-metal-text-shimmer font-cinzel text-5xl sm:text-6xl font-bold leading-none">
+                ${site.lunchBuffet.adultPrice}
+              </div>
+              <p className="text-muted font-montserrat text-xs uppercase tracking-widest mt-2">Adult</p>
+            </div>
+            <GoldSeal size={84}>
+              <span className="font-cinzel font-bold text-lg leading-none">
+                ${site.lunchBuffet.kidsPrice}
+              </span>
+              <span className="text-[9px] uppercase tracking-wide font-montserrat">
+                Kids {site.lunchBuffet.kidsAges}
+              </span>
+            </GoldSeal>
+            <GoldSeal size={72}>
+              <span className="font-cinzel font-bold text-base leading-none">Free</span>
+              <span className="text-[9px] uppercase tracking-wide font-montserrat">Under 5</span>
+            </GoldSeal>
+          </div>
         </div>
 
-        <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mb-10 font-montserrat">
-          <div className="border border-line rounded-sm p-5 text-center bg-ink-2">
-            <p className="text-gold text-2xl font-cinzel">${site.lunchBuffet.adultPrice}</p>
-            <p className="text-muted text-sm mt-1">Adult</p>
-          </div>
-          <div className="border border-line rounded-sm p-5 text-center bg-ink-2">
-            <p className="text-gold text-2xl font-cinzel">${site.lunchBuffet.kidsPrice}</p>
-            <p className="text-muted text-sm mt-1">Kids {site.lunchBuffet.kidsAges}</p>
-          </div>
-          <div className="border border-line rounded-sm p-5 text-center bg-ink-2">
-            <p className="text-gold text-2xl font-cinzel">{site.lunchBuffet.under5}</p>
-            <p className="text-muted text-sm mt-1">Under 5</p>
-          </div>
-        </div>
-
-        <h2 className="font-cinzel text-2xl text-ivory mb-3">What's Typically On It</h2>
+        <Eyebrow className="justify-start mb-2">Rotates Daily</Eyebrow>
+        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-3">
+          What's Typically On It
+        </h2>
         <p className="font-montserrat text-muted max-w-2xl mb-8">
           Rotating curries, tandoori favorites, biryani, vegetarian dishes, fresh naan,
           salads &amp; raita, desserts, and Mediterranean favorites — it rotates daily.

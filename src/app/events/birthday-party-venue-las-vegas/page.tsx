@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import InquiryForm from "@/components/InquiryForm";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
@@ -28,10 +29,8 @@ export default function BirthdayPartyPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          Birthday, Anniversary &amp; Baby Shower Venue in Las Vegas
-        </h1>
+      <PageHero eyebrow="Celebrate in Style" title="Birthday, Anniversary & Baby Shower Venue in Las Vegas" />
+      <section className="container mx-auto px-4 pt-10 pb-14">
         <div className="font-montserrat text-ivory/90 max-w-2xl space-y-4 mb-10">
           <p>
             Celebrate a birthday, anniversary or baby shower across three spaces at Pure Indian
@@ -58,7 +57,7 @@ export default function BirthdayPartyPage() {
         </div>
 
         <div className="max-w-xl">
-          <h2 className="font-cinzel text-2xl text-ivory mb-5">Inquire About Your Party</h2>
+          <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Inquire About Your Party</h2>
           <InquiryForm type="event" />
         </div>
       </section>

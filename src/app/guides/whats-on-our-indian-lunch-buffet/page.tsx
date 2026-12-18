@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { articleSchema } from "@/lib/schema";
 import { site } from "@/config/site";
@@ -19,10 +20,8 @@ export default function Guide3() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <article className="container mx-auto px-4 pb-14 max-w-2xl">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          What's on Our Indian Lunch Buffet
-        </h1>
+      <PageHero eyebrow="Guide" title="What's on Our Indian Lunch Buffet" />
+      <article className="container mx-auto px-4 pt-10 pb-14 max-w-2xl">
         <p className="font-montserrat text-ivory/90 mb-4">
           <em>Short answer:</em> rotating curries, tandoori favorites, biryani, vegetarian dishes,
           fresh naan, salads &amp; raita, desserts and Mediterranean favorites — served{" "}

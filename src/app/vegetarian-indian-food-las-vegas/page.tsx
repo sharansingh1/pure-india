@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
 import FAQSection from "@/components/FAQSection";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { vegetarianItems, veganItems } from "@/data/menu";
@@ -27,22 +28,19 @@ export default function VegetarianPage() {
   return (
     <main>
       <Breadcrumbs trail={trail} />
-      <section className="container mx-auto px-4 pb-14">
-        <h1 className="font-cinzel text-3xl md:text-5xl text-ivory mb-6">
-          Vegetarian &amp; Vegan Indian Food in Las Vegas
-        </h1>
-        <p className="font-montserrat text-ivory/90 max-w-2xl mb-10">
-          We offer an extensive selection of vegetarian dishes and {vegan.length} marked vegan
-          options, plus a vegetarian selection on our daily lunch buffet.
-        </p>
-
-        <h2 className="font-cinzel text-2xl text-ivory mb-5">Vegetarian Dishes</h2>
+      <PageHero
+        eyebrow="Plant-Forward"
+        title="Vegetarian & Vegan Indian Food in Las Vegas"
+        subtitle={`${vegan.length} marked vegan options, plus a vegetarian selection on our daily lunch buffet.`}
+      />
+      <section className="container mx-auto px-4 pt-10 pb-14">
+        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Vegetarian Dishes</h2>
         <div className="grid sm:grid-cols-2 gap-4 mb-12">
           {veg.map((d) => (
-            <div key={d.slug} className="border border-line rounded-sm p-4 bg-ink-2">
+            <div key={d.slug} className="card-ornate p-4 bg-ink-2">
               <div className="flex justify-between font-montserrat text-ivory">
                 <span>{d.name}</span>
-                <span className="text-gold-bright">{d.price}</span>
+                <span className="gold-metal-text font-semibold">{d.price}</span>
               </div>
               <div className="mt-1.5">
                 <DishBadges {...d} />
