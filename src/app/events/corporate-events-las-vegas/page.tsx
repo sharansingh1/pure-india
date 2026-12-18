@@ -46,7 +46,7 @@ export default function CorporateEventsPage() {
           </p>
           <p>
             Group buffet service is available for larger parties, alongside our in-house catering
-            menus built around your event — halal, with vegetarian options for every guest.
+            menus built around your event — with halal and vegetarian options for every guest.
           </p>
         </div>
 

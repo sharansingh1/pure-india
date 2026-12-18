@@ -14,7 +14,7 @@ import Eyebrow from "@/components/ornaments/Eyebrow";
 export const metadata: Metadata = {
   title: "Indian Lunch Buffet Las Vegas | Daily 11–3",
   description:
-    "Indian lunch buffet in Las Vegas, every day 11 AM–3 PM. $17.99 adults, $9.99 kids 5–12, under 5 free. Halal, rotating curries, tandoori, biryani & naan.",
+    `Indian lunch buffet in Las Vegas, every day 11 AM–3 PM. $${site.lunchBuffet.adultPrice} adults, $${site.lunchBuffet.kidsPrice} kids 5–12, under 5 free. Halal options, rotating curries, tandoori, biryani & naan.`,
   alternates: { canonical: `${site.url}/buffet` },
   openGraph: { images: [{ url: media.buffet.spread.src, width: 1200, height: 630, alt: media.buffet.spread.alt }] },
 };
@@ -30,7 +30,7 @@ const buffetFaqs = [
   },
   {
     q: "Is the buffet halal?",
-    a: "Yes — all meat on the buffet is halal, and there are vegetarian dishes rotated in daily.",
+    a: "We offer halal options on the buffet, and there are vegetarian dishes rotated in daily.",
   },
   {
     q: "Do I need a reservation for the buffet?",
@@ -46,7 +46,7 @@ export default function BuffetPage() {
       <PageHero
         eyebrow="Daily 11 AM – 3 PM"
         title="Indian Lunch Buffet in Las Vegas — Daily 11 AM–3 PM"
-        subtitle="All meat is halal. Rotating curries, tandoori, biryani and fresh naan."
+        subtitle="Halal options available. Rotating curries, tandoori, biryani and fresh naan."
       />
       <section className="container mx-auto px-4 pt-10 pb-10">
         <ArchFrame className="max-w-2xl mb-10">
@@ -90,7 +90,7 @@ export default function BuffetPage() {
         </h2>
         <p className="font-montserrat text-muted max-w-2xl mb-8">
           Rotating curries, tandoori favorites, biryani, vegetarian dishes, fresh naan,
-          salads &amp; raita, desserts, and Mediterranean favorites — it rotates daily.
+          salads &amp; raita, and desserts — it rotates daily.
         </p>
 
         <p className="font-montserrat text-muted max-w-2xl mb-8">

@@ -8,9 +8,9 @@ import { menuItems, lunchBuffetCategory } from "@/data/menu";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Menu — Indian & Mediterranean Food Las Vegas",
+  title: "Menu — Indian Food Las Vegas",
   description:
-    "Full menu: Indian curries, tandoori, biryani, Mediterranean kabobs & shawarma, plus our daily lunch buffet. Halal. Order online or dine in.",
+    "Full menu: Indian curries, tandoori, biryani, Indo-Chinese and our daily lunch buffet. Halal options. Order online or dine in.",
   alternates: { canonical: `${site.url}/menu` },
   openGraph: { images: [{ url: "/butterchickenmain.jpg", width: 1200, height: 630, alt: "Butter chicken and other dishes on the menu" }] },
 };
@@ -21,8 +21,8 @@ export default function MenuPage() {
     <main>
       <Breadcrumbs trail={trail} />
       <PageHero
-        eyebrow="Indian & Mediterranean"
-        title="Menu — Indian & Mediterranean Food in Las Vegas"
+        eyebrow="Indian Food Las Vegas"
+        title="Menu — Indian Food in Las Vegas"
         subtitle="Prepared fresh, served with royal hospitality."
       />
       <MenuPageContent />

@@ -1,8 +1,6 @@
 const BADGES = {
   veg: { label: "Veg", dot: "bg-emerald-400" },
   vegan: { label: "Vegan", dot: "bg-emerald-300" },
-  halal: { label: "Halal", dot: "bg-gold" },
-  spicy: { label: "Spicy", dot: "bg-red-400" },
   signature: { label: "Signature", dot: "bg-gold-bright" },
 } as const;
 
@@ -23,22 +21,16 @@ export default function Badge({ kind }: { kind: BadgeKind }) {
 export function DishBadges({
   isVegetarian,
   isVegan,
-  isHalal,
-  isSpicy,
   isSignature,
 }: {
   isVegetarian?: boolean;
   isVegan?: boolean;
-  isHalal?: boolean;
-  isSpicy?: boolean;
   isSignature?: boolean;
 }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {isSignature && <Badge kind="signature" />}
       {isVegan ? <Badge kind="vegan" /> : isVegetarian ? <Badge kind="veg" /> : null}
-      {isHalal && <Badge kind="halal" />}
-      {isSpicy && <Badge kind="spicy" />}
     </div>
   );
 }

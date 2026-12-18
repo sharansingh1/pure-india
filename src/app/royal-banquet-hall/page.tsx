@@ -30,7 +30,7 @@ const hall = site.spaces.royalBanquetHall;
 const faqs = [
   { q: "How many guests does the Royal Banquet Hall hold?", a: `Up to ${hall.capacity} guests across ${hall.size}.` },
   { q: "Does the hall have its own bar?", a: "Yes — a full bar is located inside the hall." },
-  { q: "Can we bring in our own caterer?", a: "We offer in-house Indian & Mediterranean catering with custom menus for your event." },
+  { q: "Can we bring in our own caterer?", a: "We offer in-house Indian catering with custom menus for your event." },
   { q: "Is the hall available for non-wedding events?", a: "Yes — it's used for weddings, sangeet & mehndi nights, corporate events, galas, fundraisers, birthdays and cultural events of any kind." },
 ];
 
@@ -83,8 +83,8 @@ export default function RoyalBanquetHallPage() {
           </div>
 
           <p className="font-montserrat text-muted max-w-2xl mx-auto text-center mb-16">
-            In-house Indian &amp; Mediterranean catering with custom menus for your event, and
-            flexible layout and seating to match your guest count.
+            In-house Indian catering with custom menus for your event, and flexible layout and
+            seating to match your guest count.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-16">

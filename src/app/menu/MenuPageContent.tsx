@@ -15,7 +15,6 @@ const categories: MenuCategoryData[] = [lunchBuffetCategory, ...menuItems];
 // otherwise they fall back to a clean text row.
 const dishPhotos: Record<string, { src: string; alt: string }> = {
   ...media.dishes,
-  ...media.mediterranean,
   ...media.desserts,
 };
 
@@ -48,7 +47,7 @@ export default function MenuPageContent() {
 
       {/* Badge legend */}
       <div className="container mx-auto px-4 pb-8 flex flex-wrap gap-2 text-xs">
-        <DishBadges isVegetarian isHalal isSpicy isSignature isVegan />
+        <DishBadges isVegetarian isSignature isVegan />
       </div>
 
       <div className="container mx-auto px-4 pb-24 space-y-16">
@@ -62,7 +61,7 @@ export default function MenuPageContent() {
             {cat.slug === "buffet" && (
               <p className="text-ivory/90 font-montserrat mb-4">
                 {site.lunchBuffet.days} {site.lunchBuffet.time} · Rotating curries, tandoori,
-                biryani, fresh naan, desserts and Mediterranean favorites.{" "}
+                biryani, fresh naan and desserts.{" "}
                 <Link href="/buffet" className="text-gold-bright underline underline-offset-4">
                   See full buffet details
                 </Link>

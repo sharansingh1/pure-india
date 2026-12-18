@@ -24,7 +24,7 @@ export default function Guide3() {
       <article className="container mx-auto px-4 pt-10 pb-14 max-w-2xl">
         <p className="font-montserrat text-ivory/90 mb-4">
           <em>Short answer:</em> rotating curries, tandoori favorites, biryani, vegetarian dishes,
-          fresh naan, salads &amp; raita, desserts and Mediterranean favorites — served{" "}
+          fresh naan, salads &amp; raita and desserts — served{" "}
           {site.lunchBuffet.days.toLowerCase()} {site.lunchBuffet.time} for ${site.lunchBuffet.adultPrice}{" "}
           (kids {site.lunchBuffet.kidsAges} ${site.lunchBuffet.kidsPrice}, under 5 free).
         </p>
@@ -35,7 +35,7 @@ export default function Guide3() {
             or biryani, fresh naan baked throughout service, and a dessert selection.
           </p>
           <p>
-            All of it is halal. If you're vegetarian, there's always a rotating vegetarian
+            {site.halalNote} If you're vegetarian, there's always a rotating vegetarian
             selection; ask your server which dishes are vegan that day.
           </p>
           <p>No reservation is needed — groups of 10 or more should call ahead.</p>

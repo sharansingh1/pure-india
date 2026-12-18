@@ -52,12 +52,12 @@ export default function Hero() {
         >
           <div className="flex justify-start">
             <Eyebrow className="justify-start">
-              Across from Harry Reid Airport · Minutes from the Strip · Halal
+              Across from Harry Reid Airport · Minutes from the Strip · Halal Options
             </Eyebrow>
           </div>
 
           <h1 className="font-cinzel text-4xl md:text-6xl font-bold leading-tight gold-metal-text-shimmer">
-            Indian &amp; Mediterranean Dining with Runway Views in Las Vegas
+            Indian Dining with Runway Views in Las Vegas
           </h1>
 
           <p className="font-accent text-xl md:text-2xl text-gold-bright">

@@ -28,7 +28,7 @@ export const site = {
   lunchBuffet: {
     days: "Daily",
     time: "11:00 AM – 3:00 PM",
-    adultPrice: 17.99,
+    adultPrice: 18.99,
     kidsPrice: 9.99,
     kidsAges: "5–12",
     under5: "Free",
@@ -59,8 +59,11 @@ export const site = {
   ownershipNote: "Under new ownership since December 2025",
   reopenedDate: "2025-12-14",
 
-  cuisine: ["Indian", "North Indian", "Indo-Chinese", "Mediterranean", "Halal"],
-  halal: true,
+  cuisine: ["Indian", "North Indian", "Indo-Chinese"],
+  // Pork Curry is on the menu, so we no longer claim "all meat is halal" —
+  // we offer halal options and prepare pork separately.
+  halalOptions: true,
+  halalNote: "Halal options available — pork is prepared separately.",
   vegetarianVegan: true,
   bar: "Full bar",
   happyHour: null, // do not mention — none yet
@@ -76,13 +79,13 @@ export const site = {
   catering: "Custom quotes only — no fixed packages or per-person prices. Pickup and delivery with setup are both available.",
 
   signatureDishSlugs: [
-    "butter-chicken",
+    "classic-butter-chicken",
     "chicken-tikka-masala",
-    "goat-curry",
+    "authentic-goat-curry",
     "chicken-biryani",
     "tandoori-chicken",
     "garlic-naan",
-    "chole-bhature",
+    "punjabi-style-chole-bhature",
     "mango-lassi",
   ],
 

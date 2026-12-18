@@ -19,6 +19,13 @@ const partners = [
   ...(site.grubhubUrl ? [{ name: "Grubhub", url: site.grubhubUrl, eventName: "click_order_grubhub" as const }] : []),
 ];
 
+// Online only — priced at Clover Direct, not shown on the dine-in menu.
+const comboBoxes = [
+  { name: "Veg Box", price: "$15.99", description: "Two vegetarian favorites, rice, naan and side salad" },
+  { name: "Mixed Box", price: "$16.99", description: "One veg and one non-veg favorite, rice, naan and side salad" },
+  { name: "Non-Veg Box", price: "$18.99", description: "Two non-veg favorites, rice, naan and side salad" },
+];
+
 export default function OrderPage() {
   const trail = buildBreadcrumbs([{ name: "Order Online", path: "/order" }]);
   return (
@@ -56,6 +63,24 @@ export default function OrderPage() {
         </div>
 
         <CallButton label="Call to Order" />
+
+        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mt-14 mb-2">
+          To-Go Combo Boxes
+        </h2>
+        <p className="text-muted font-montserrat text-sm mb-5">
+          Online only — priced for Order Direct.
+        </p>
+        <div className="grid sm:grid-cols-3 gap-4 max-w-2xl font-montserrat">
+          {comboBoxes.map((box) => (
+            <div key={box.name} className="card-ornate p-4 bg-ink-2">
+              <div className="flex justify-between text-ivory">
+                <span className="font-medium">{box.name}</span>
+                <span className="gold-metal-text font-semibold">{box.price}</span>
+              </div>
+              <p className="text-muted text-sm mt-1">{box.description}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </main>
   );

@@ -32,11 +32,11 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Pure Indian Cuisine | Indian & Mediterranean Dining Las Vegas",
+    default: "Pure Indian Cuisine | Indian Dining Las Vegas",
     template: "%s | Pure Indian Cuisine",
   },
   description:
-    "Indian & Mediterranean dining with runway views across from Harry Reid Airport. Halal, vegetarian & vegan options, daily lunch buffet, full bar, and the Royal Banquet Hall for up to 470 guests.",
+    "Indian dining with runway views across from Harry Reid Airport. Halal options, vegetarian & vegan options, daily lunch buffet, full bar, and the Royal Banquet Hall for up to 470 guests.",
   authors: [{ name: site.name }],
   creator: site.name,
   publisher: site.name,
@@ -64,9 +64,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: "Pure Indian Cuisine | Indian & Mediterranean Dining Las Vegas",
+    title: "Pure Indian Cuisine | Indian Dining Las Vegas",
     description:
-      "Indian & Mediterranean dining with runway views across from Harry Reid Airport. Halal, daily lunch buffet, full bar, and a 470-guest banquet hall.",
+      "Indian dining with runway views across from Harry Reid Airport. Halal options, daily lunch buffet, full bar, and a 470-guest banquet hall.",
     images: [
       { url: "/images/hero-background.jpg", width: 1200, height: 630, alt: `${site.name} dining room` },
       { url: "/icon.jpg", width: 512, height: 512, alt: `${site.name} logo` },
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pure Indian Cuisine | Indian & Mediterranean Dining Las Vegas",
+    title: "Pure Indian Cuisine | Indian Dining Las Vegas",
     description:
-      "Indian & Mediterranean dining with runway views across from Harry Reid Airport.",
+      "Indian dining with runway views across from Harry Reid Airport.",
     images: ["/images/hero-background.jpg"],
     creator: "@pureindiancuisinevegas",
     site: "@pureindiancuisinevegas",

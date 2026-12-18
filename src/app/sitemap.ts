@@ -18,7 +18,6 @@ const paths = [
   "/indian-restaurant-near-las-vegas-airport",
   "/halal-indian-food-las-vegas",
   "/vegetarian-indian-food-las-vegas",
-  "/mediterranean-grill-las-vegas",
   "/las-vegas-restaurant-with-airport-view",
   "/about",
   "/gallery",

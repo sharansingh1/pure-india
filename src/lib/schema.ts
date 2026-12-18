@@ -1,11 +1,10 @@
 import { site } from "@/config/site";
 import type { MenuCategoryData } from "@/data/menu";
 
-function dietFor(item: { isVegan?: boolean; isVegetarian?: boolean; isHalal?: boolean }) {
+function dietFor(item: { isVegan?: boolean; isVegetarian?: boolean }) {
   const diets: string[] = [];
   if (item.isVegan) diets.push("https://schema.org/VeganDiet");
   else if (item.isVegetarian) diets.push("https://schema.org/VegetarianDiet");
-  if (item.isHalal) diets.push("https://schema.org/HalalDiet");
   return diets;
 }
 

@@ -61,27 +61,19 @@ export const media = {
   },
 
   dishes: {
-    "butter-chicken": { src: "/butterchickenmain.jpg", alt: "Butter chicken in a rich tomato cream sauce", width: 1000, height: 1250 },
+    "classic-butter-chicken": { src: "/butterchickenmain.jpg", alt: "Classic butter chicken in a rich tomato cream sauce", width: 1000, height: 1250 },
     "chicken-tikka-masala": { src: "/images/ctm.avif", alt: "Chicken tikka masala", width: 1000, height: 1250 },
-    "goat-curry": { src: "/images/indian-buffet-food-real.png", alt: "Goat curry", width: 1000, height: 1250 },
+    "authentic-goat-curry": { src: "/images/indian-buffet-food-real.png", alt: "Authentic goat curry", width: 1000, height: 1250 },
     "chicken-biryani": { src: "/chickenbiryani.jpg", alt: "Chicken biryani with basmati rice", width: 1000, height: 1250 },
     "tandoori-chicken": { src: "/images/tandoori.jpg", alt: "Tandoori chicken fresh from the clay oven", width: 1000, height: 1250 },
     "garlic-naan": { src: "/images/picfood.avif", alt: "Fresh garlic naan from the tandoor", width: 1000, height: 1250 },
-    "chole-bhature": { src: "/images/chole-bhature-spicy-chick-peas-600nw-1867969534.webp", alt: "Chole bhature — spiced chickpeas with fried bread", width: 1000, height: 1250 },
+    "punjabi-style-chole-bhature": { src: "/images/chole-bhature-spicy-chick-peas-600nw-1867969534.webp", alt: "Punjabi style chole bhature — spiced chickpeas with fried bread", width: 1000, height: 1250 },
     "mango-lassi": { src: "/images/picfood.avif", alt: "Mango lassi", width: 1000, height: 1250 },
-  } as Record<string, MediaAsset>,
-
-  mediterranean: {
-    "chicken-shawarma-platter": { src: "/menu-highlight.png", alt: "Chicken shawarma platter", width: 1000, height: 1250 },
-    "falafel-platter": { src: "/menu-highlight.png", alt: "Falafel platter", width: 1000, height: 1250 },
-    "lamb-shish-kabob": { src: "/menu-highlight.png", alt: "Lamb shish kabob", width: 1000, height: 1250 },
-    hummus: { src: "/menu-highlight.png", alt: "Hummus", width: 1000, height: 1250 },
   } as Record<string, MediaAsset>,
 
   desserts: {
     "gulab-jamun": { src: "/images/gulab.webp", alt: "Gulab jamun", width: 1000, height: 1250 },
     "ras-malai": { src: "/dessert.png", alt: "Ras malai", width: 1000, height: 1250 },
-    "jalebi-sundae": { src: "/mithai.png", alt: "Jalebi ice cream sundae", width: 1000, height: 1250 },
   } as Record<string, MediaAsset>,
 
   banquet: {

@@ -20,9 +20,9 @@ import GoldSeal from "@/components/ornaments/GoldSeal";
 import PlaneSilhouette from "@/components/ornaments/PlaneSilhouette";
 
 export const metadata: Metadata = {
-  title: "Indian & Mediterranean Restaurant Las Vegas | Airport View",
+  title: "Indian Restaurant Las Vegas | Airport View",
   description:
-    "Halal Indian & Mediterranean restaurant across from Harry Reid Airport. Daily lunch buffet, full bar, banquet hall for 470 and a private lounge. Order online.",
+    "Indian restaurant across from Harry Reid Airport. Daily lunch buffet, halal options, full bar, banquet hall for 470 and a private lounge. Order online.",
   alternates: { canonical: site.url },
 };
 
@@ -62,8 +62,8 @@ export default function Home() {
             href="/order"
             title="Order for Pickup/Delivery"
             desc="Best prices ordering direct"
-            imageSrc={media.dishes["butter-chicken"].src}
-            imageAlt={media.dishes["butter-chicken"].alt}
+            imageSrc={media.dishes["classic-butter-chicken"].src}
+            imageAlt={media.dishes["classic-butter-chicken"].alt}
             index={1}
           />
           <ImageCard
@@ -114,8 +114,7 @@ export default function Home() {
           </div>
 
           <p className="text-ivory/80 font-montserrat mb-8">
-            Rotating curries, tandoori, biryani, fresh naan, desserts and Mediterranean favorites —
-            rotates daily.
+            Rotating curries, tandoori, biryani, fresh naan and desserts — rotates daily.
           </p>
           <SecondaryLink href="/buffet" label="See the Buffet" />
         </div>
@@ -150,36 +149,6 @@ export default function Home() {
               <CallButton label="Reserve a Table" />
               <SecondaryLink href="/private-events" label="Plan a Group Dinner" />
             </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Indian + Mediterranean split */}
-      <Section variant="ink-jali">
-        <div className="container mx-auto px-4 text-center">
-          <Eyebrow className="mb-3">Two Cuisines</Eyebrow>
-          <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold mb-10">
-            Indian &amp; Mediterranean, Under One Roof
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <ImageCard
-              href="/menu#non-veg-curry"
-              title="Indian"
-              desc="Butter chicken, tandoori, biryani and fresh naan from our tandoor."
-              imageSrc={media.dishes["chicken-biryani"].src}
-              imageAlt={media.dishes["chicken-biryani"].alt}
-              aspect="aspect-[16/10]"
-              index={0}
-            />
-            <ImageCard
-              href="/mediterranean-grill-las-vegas"
-              title="Mediterranean"
-              desc="Kabobs, chicken shawarma, falafel, hummus and Greek salad."
-              imageSrc={media.mediterranean["chicken-shawarma-platter"].src}
-              imageAlt={media.mediterranean["chicken-shawarma-platter"].alt}
-              aspect="aspect-[16/10]"
-              index={1}
-            />
           </div>
         </div>
       </Section>
@@ -228,8 +197,8 @@ export default function Home() {
           <Eyebrow className="mb-4">Custom Catering</Eyebrow>
           <h2 className="font-cinzel text-3xl md:text-4xl text-ivory mb-4">Catering</h2>
           <p className="text-ivory/80 font-montserrat mb-8">
-            Custom Indian catering for weddings, offices and parties — halal and vegetarian-friendly,
-            with menus built around your event.
+            Custom Indian catering for weddings, offices and parties — halal options and
+            vegetarian-friendly, with menus built around your event.
           </p>
           <SecondaryLink href="/catering" label="Get a Catering Quote" />
         </div>
@@ -243,7 +212,7 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto text-center">
             {[
-              "Halal",
+              "Halal options",
               "Vegetarian & vegan options",
               "Full bar",
               "Free Wi-Fi",

@@ -10,7 +10,7 @@ import ArchFrame from "@/components/ornaments/ArchFrame";
 export const metadata: Metadata = {
   title: "Our Story — Pure Indian Cuisine Las Vegas",
   description:
-    "Pure Indian Cuisine is under new ownership since December 2025, serving Indian & Mediterranean food with runway views across from Harry Reid Airport.",
+    "Pure Indian Cuisine is under new ownership since December 2025, serving Indian food with runway views across from Harry Reid Airport.",
   alternates: { canonical: `${site.url}/about` },
 };
 
@@ -26,11 +26,11 @@ export default function AboutPage() {
             <p>
               Pure Indian Cuisine has served Las Vegas for years at {site.legalAddress}. {site.ownershipNote} —
               the current owners reopened the restaurant on December 14, 2025, bringing a renewed
-              focus on authentic Indian and Mediterranean food, hospitality, and the restaurant's
+              focus on authentic Indian food, hospitality, and the restaurant's
               singular view of Harry Reid International Airport and the Las Vegas Strip.
             </p>
             <p>
-              Every dish is halal, and we keep an extensive selection of vegetarian and vegan
+              {site.halalNote} We also keep an extensive selection of vegetarian and vegan
               options on the menu. Our dining room's floor-to-ceiling windows put guests
               face-to-face with planes taking off and landing, with the Strip skyline rising
               behind the runway — a view we built the whole space around.

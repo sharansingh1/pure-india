@@ -39,6 +39,13 @@ const nextConfig = {
                 destination: '/private-events',
                 permanent: true,
             },
+            {
+                // Mediterranean dishes were dropped from the menu (Dec 2026 update) —
+                // send the old landing page straight to the current menu.
+                source: '/mediterranean-grill-las-vegas',
+                destination: '/menu',
+                permanent: true,
+            },
         ];
     },
     async headers() {

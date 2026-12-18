@@ -18,7 +18,7 @@ const faqs = [
   { q: "What's the biggest party you can host?", a: `The Royal Banquet Hall holds up to ${site.spaces.royalBanquetHall.capacity} guests.` },
   { q: "What about a smaller, more intimate party?", a: `The Royal Lounge fits up to ${site.spaces.royalLounge.capacity} guests for a private party.` },
   { q: "Can we celebrate in the restaurant with the view?", a: "Yes — ask about a private booking of the restaurant for a dinner with runway and Strip views as your backdrop." },
-  { q: "Do you cater birthdays and baby showers?", a: "Yes — we offer custom catering menus for birthdays, anniversaries and baby showers, halal with vegetarian options." },
+  { q: "Do you cater birthdays and baby showers?", a: "Yes — we offer custom catering menus for birthdays, anniversaries and baby showers, with halal and vegetarian options." },
 ];
 
 export default function BirthdayPartyPage() {
@@ -45,7 +45,7 @@ export default function BirthdayPartyPage() {
             the Strip skyline as your backdrop.
           </p>
           <p>
-            Every option includes custom catering built around your favorite dishes — halal, with
+            Every option includes custom catering built around your favorite dishes — with halal,
             vegetarian and vegan options for every guest.
           </p>
         </div>

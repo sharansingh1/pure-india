@@ -40,7 +40,7 @@ export const faqGroups: FAQGroupData[] = [
     items: [
       {
         q: "Is it halal?",
-        a: "Yes, all meat served at Pure Indian Cuisine is halal.",
+        a: site.halalNote,
       },
       {
         q: "Do you have vegetarian and vegan options?",
@@ -53,10 +53,6 @@ export const faqGroups: FAQGroupData[] = [
       {
         q: "How much is the lunch buffet, and when is it served?",
         a: `The lunch buffet is $${site.lunchBuffet.adultPrice} for adults and $${site.lunchBuffet.kidsPrice} for kids ${site.lunchBuffet.kidsAges}, served ${site.lunchBuffet.days.toLowerCase()} from ${site.lunchBuffet.time}. Kids under 5 eat free.`,
-      },
-      {
-        q: "Do you serve Mediterranean food too?",
-        a: "Yes — our Mediterranean menu includes kabobs, chicken shawarma, falafel, hummus and Greek salad alongside our Indian dishes.",
       },
     ],
   },

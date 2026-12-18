@@ -13,7 +13,7 @@ import ArchFrame from "@/components/ornaments/ArchFrame";
 export const metadata: Metadata = {
   title: "Indian Catering Las Vegas — Custom Menus for Any Event",
   description:
-    "Custom Indian & Mediterranean catering in Las Vegas for weddings, offices and parties. Halal, vegetarian-friendly, pickup or delivery with setup. No fixed packages — every quote is tailored.",
+    "Custom Indian catering in Las Vegas for weddings, offices and parties. Halal options, vegetarian-friendly, pickup or delivery with setup. No fixed packages — every quote is tailored.",
   alternates: { canonical: `${site.url}/catering` },
 };
 
@@ -30,8 +30,8 @@ export default function CateringPage() {
       />
       <section className="container mx-auto px-4 pt-10 pb-14">
         <p className="font-montserrat text-ivory/90 max-w-2xl mb-8">
-          We cater weddings, offices and parties with custom menus built around your event — halal,
-          vegetarian and vegan options included. {site.catering} Call{" "}
+          We cater weddings, offices and parties with custom menus built around your event — halal
+          options, vegetarian and vegan options included. {site.catering} Call{" "}
           <a href={`tel:${site.phoneEventsTel}`} className="text-gold-bright underline underline-offset-4">
             {site.phoneEvents}
           </a>{" "}

@@ -10,14 +10,14 @@ import { SecondaryLink } from "@/components/ui/CTAButtons";
 export const metadata: Metadata = {
   title: "Indian Wedding Venue Las Vegas — Royal Banquet Hall",
   description:
-    "Host your Indian wedding, sangeet or mehndi in Las Vegas at the Royal Banquet Hall — 470 guests, a stage, backstage rooms for the bridal party, and in-house halal catering.",
+    "Host your Indian wedding, sangeet or mehndi in Las Vegas at the Royal Banquet Hall — 470 guests, a stage, backstage rooms for the bridal party, and in-house catering with halal options.",
   alternates: { canonical: `${site.url}/events/indian-weddings-las-vegas` },
 };
 
 const faqs = [
   { q: "Can the hall host both the sangeet and the wedding reception?", a: "Yes — many couples book the Royal Banquet Hall for both the sangeet/mehndi night and the wedding reception." },
   { q: "Is there a space for the bridal party to get ready?", a: "Yes — the hall has multiple backstage rooms for the bridal party and performers." },
-  { q: "Is the catering halal?", a: "Yes — all meat served is halal, and we offer extensive vegetarian options for your guests." },
+  { q: "Is the catering halal?", a: "We offer halal options, and extensive vegetarian options for your guests." },
   { q: "How many guests can the hall hold?", a: `Up to ${site.spaces.royalBanquetHall.capacity} guests across ${site.spaces.royalBanquetHall.size}.` },
 ];
 
@@ -46,8 +46,8 @@ export default function IndianWeddingsPage() {
             open floor for dancing.
           </p>
           <p>
-            Catering is in-house, built around your menu — Indian and Mediterranean dishes, halal,
-            with vegetarian and vegan options for every guest. Layout and seating are flexible, so
+            Catering is in-house, built around your menu — Indian dishes, with halal options and
+            vegetarian and vegan options for every guest. Layout and seating are flexible, so
             the room can be arranged for a ceremony, a seated dinner, or an open dance floor.
           </p>
         </div>

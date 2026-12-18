@@ -9,14 +9,14 @@ import { OrderButton, SecondaryLink } from "@/components/ui/CTAButtons";
 export const metadata: Metadata = {
   title: "Indian Restaurant Near Las Vegas Airport | Pure Indian Cuisine",
   description:
-    "Indian food near Harry Reid International Airport — minutes from the terminals, with runway views from the dining room. Quick bites, takeout before a flight, halal.",
+    "Indian food near Harry Reid International Airport — minutes from the terminals, with runway views from the dining room. Quick bites, takeout before a flight, halal options.",
   alternates: { canonical: `${site.url}/indian-restaurant-near-las-vegas-airport` },
 };
 
 const faqs = [
   { q: "How far is Pure Indian Cuisine from Harry Reid International Airport?", a: "We're directly across the street from the airport, just minutes from the terminals — close enough to watch planes take off and land from your table." },
   { q: "Can I get takeout before a flight?", a: `Yes — order ahead and pick up takeout; our takeout hours are ${site.takeoutDeliveryHours.label}.` },
-  { q: "Is there a quick option for airport crews or travelers?", a: "Yes — our menu includes quick appetizers, grills and meal specials that come out fast, in addition to full entrées." },
+  { q: "Is there a quick option for airport crews or travelers?", a: "Yes — our menu includes quick appetizers and grills that come out fast, in addition to full entrées." },
   { q: "What's the easiest way to get here from the airport?", a: "A short rideshare or taxi from the terminals gets you here in minutes." },
 ];
 
@@ -38,9 +38,8 @@ export default function AirportPage() {
           </p>
           <p>
             A short rideshare or taxi ride gets you here from any terminal. If you're short on
-            time, order ahead for takeout — our kitchen moves fast on appetizers, grills and meal
-            specials — or stop in for a full sit-down meal with a view most restaurants can't
-            match.
+            time, order ahead for takeout — our kitchen moves fast on appetizers and grills — or
+            stop in for a full sit-down meal with a view most restaurants can't match.
           </p>
           <p>
             Takeout and delivery run {site.takeoutDeliveryHours.label.toLowerCase()}, and dine-in
