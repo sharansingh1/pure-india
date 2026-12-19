@@ -1,10 +1,31 @@
 import { Star } from "lucide-react";
-import { reviews } from "@/data/reviews";
+import { reviews, type ReviewData } from "@/data/reviews";
 import { site } from "@/config/site";
 import Eyebrow from "./ornaments/Eyebrow";
 import SectionDivider from "./ornaments/SectionDivider";
 import CornerFlourish from "./ornaments/CornerFlourish";
 import JaliBackground from "./ornaments/JaliBackground";
+
+// Splits a quote on its highlight phrases and bolds them, without altering
+// the wording itself — just visual emphasis so the review reads easily.
+function HighlightedQuote({ quote, highlights }: Pick<ReviewData, "quote" | "highlights">) {
+  if (highlights.length === 0) return <>{quote}</>;
+  const pattern = new RegExp(`(${highlights.map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+  const parts = quote.split(pattern);
+  return (
+    <>
+      {parts.map((part, i) =>
+        highlights.includes(part) ? (
+          <strong key={i} className="font-bold text-ivory not-italic">
+            {part}
+          </strong>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
+  );
+}
 
 // Intentionally renders no aggregateRating/Review schema — ground rule:
 // never add rating schema for our own business, real reviews or not.
@@ -33,8 +54,8 @@ export default function ReviewsSection() {
                   <Star key={i} size={16} fill="currentColor" />
                 ))}
               </div>
-              <p className="font-accent text-lg text-ivory/90 mb-5 leading-relaxed">
-                &ldquo;{r.quote}&rdquo;
+              <p className="font-accent text-xl md:text-2xl text-ivory/95 mb-5 leading-relaxed">
+                &ldquo;<HighlightedQuote quote={r.quote} highlights={r.highlights} />&rdquo;
               </p>
               <p className="text-muted text-sm font-montserrat">
                 <span className="gold-metal-text font-semibold">{r.author}</span> · {r.source} ·{" "}

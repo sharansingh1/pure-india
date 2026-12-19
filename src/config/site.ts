@@ -77,6 +77,7 @@ export const site = {
   giftCards: null,
   deliveryPartners: ["DoorDash", "Uber Eats"],
   catering: "Custom quotes only — no fixed packages or per-person prices. Pickup and delivery with setup are both available.",
+  privateEventsLateNote: "Private events can run late — ask us.",
 
   signatureDishSlugs: [
     "classic-butter-chicken",
@@ -127,8 +128,9 @@ export const site = {
         "Full sound & lighting system",
         "Strip view",
       ],
-      hours: "", // TODO(Sharan): confirm lounge hours — do not display until confirmed
-      agePolicy: "", // TODO(Sharan): confirm 21+ policy if any
+      hours: "Daily 11:00 AM – 10:00 PM", // same as the restaurant
+      agePolicy:
+        "21+ to visit. Private bookings are all ages, unless the booking includes hookah service — then it's 21+.",
     },
   },
 } as const;

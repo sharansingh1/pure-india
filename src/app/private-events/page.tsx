@@ -66,6 +66,8 @@ export default function PrivateEventsPage() {
           ))}
         </div>
 
+        <p className="font-montserrat text-gold-bright mb-14">{site.privateEventsLateNote}</p>
+
         <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Event Types</h2>
         <div className="flex flex-wrap gap-4 mb-14">
           {eventTypes.map((e) => (

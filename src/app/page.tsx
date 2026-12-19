@@ -207,9 +207,13 @@ export default function Home() {
       {/* Why guests come back */}
       <Section variant="ink">
         <div className="container mx-auto px-4">
-          <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold text-center mb-10">
+          <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold text-center mb-5">
             Why Guests Come Back
           </h2>
+          <p className="font-accent text-xl md:text-2xl text-gold-bright text-center max-w-2xl mx-auto mb-10">
+            It's the flavor — bold spices, fresh tandoori, and recipes made the way they're meant
+            to be. That's what keeps guests coming back for more.
+          </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto text-center">
             {[
               "Halal options",
@@ -256,13 +260,13 @@ export default function Home() {
 
       <FAQSection items={homeFaqItems} title="Common Questions" />
 
-      {/* Stay in the loop */}
+      {/* Rewards signup */}
       <Section variant="ink">
         <div className="container mx-auto px-4 text-center">
-          <Eyebrow className="mb-3">Newsletter</Eyebrow>
-          <h2 className="font-cinzel text-3xl gold-metal-text font-bold mb-3">Stay in the Loop</h2>
+          <Eyebrow className="mb-3">Rewards</Eyebrow>
+          <h2 className="font-cinzel text-3xl gold-metal-text font-bold mb-3">Join Our Rewards Program</h2>
           <p className="text-muted font-montserrat mb-8">
-            Get buffet updates, events and new dishes.
+            Sign up with your email or phone and earn rewards on future visits.
           </p>
           <NewsletterSignup />
         </div>

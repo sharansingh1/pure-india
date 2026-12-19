@@ -82,9 +82,12 @@ export default function RoyalBanquetHallPage() {
             ))}
           </div>
 
-          <p className="font-montserrat text-muted max-w-2xl mx-auto text-center mb-16">
+          <p className="font-montserrat text-muted max-w-2xl mx-auto text-center mb-4">
             In-house Indian catering with custom menus for your event, and flexible layout and
             seating to match your guest count.
+          </p>
+          <p className="font-montserrat text-gold-bright max-w-2xl mx-auto text-center mb-16">
+            {site.privateEventsLateNote}
           </p>
 
           <div className="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-16">

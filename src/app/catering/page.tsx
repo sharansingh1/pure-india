@@ -7,7 +7,6 @@ import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { site } from "@/config/site";
 import { media } from "@/config/media";
 import { CallButton } from "@/components/ui/CTAButtons";
-import { findSignatureDishes } from "@/data/menu";
 import ArchFrame from "@/components/ornaments/ArchFrame";
 
 export const metadata: Metadata = {
@@ -16,8 +15,6 @@ export const metadata: Metadata = {
     "Custom Indian catering in Las Vegas for weddings, offices and parties. Halal options, vegetarian-friendly, pickup or delivery with setup. No fixed packages — every quote is tailored.",
   alternates: { canonical: `${site.url}/catering` },
 };
-
-const sampleDishes = findSignatureDishes(site.signatureDishSlugs).slice(0, 6);
 
 export default function CateringPage() {
   const trail = buildBreadcrumbs([{ name: "Catering", path: "/catering" }]);
@@ -56,18 +53,6 @@ export default function CateringPage() {
           your event. No fixed packages or per-person pricing; every quote is tailored to what you
           want served.
         </p>
-
-        <h2 className="font-cinzel text-2xl gold-metal-text font-bold mb-5">Sample Dishes</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10 font-montserrat text-sm">
-          {sampleDishes.map((d) => (
-            <div
-              key={d.slug}
-              className="card-ornate p-4 bg-ink-2 text-ivory text-center"
-            >
-              {d.name}
-            </div>
-          ))}
-        </div>
 
         <p className="font-montserrat text-muted max-w-2xl mb-10">
           Pickup and delivery with setup are both available — just let us know which you'd prefer

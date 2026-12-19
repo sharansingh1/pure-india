@@ -88,6 +88,10 @@ export const faqGroups: FAQGroupData[] = [
         q: "Does the banquet hall have a bar and AV equipment?",
         a: "Yes — the Royal Banquet Hall has its own full bar, a stage, surround sound, professional lighting, and 2 TVs with space for a projector screen.",
       },
+      {
+        q: "Can private events run late?",
+        a: site.privateEventsLateNote,
+      },
     ],
   },
   {
@@ -95,7 +99,15 @@ export const faqGroups: FAQGroupData[] = [
     items: [
       {
         q: "Can I book a private party for a small group?",
-        a: "Yes — The Royal Lounge hosts private parties of up to 70 guests with Strip views, TVs and full sound & lighting.",
+        a: `Yes — The Royal Lounge hosts private parties of up to ${site.spaces.royalLounge.capacity} guests with Strip views, TVs and full sound & lighting.`,
+      },
+      {
+        q: "What are the Royal Lounge's hours?",
+        a: `${site.spaces.royalLounge.hours}, same as the restaurant.`,
+      },
+      {
+        q: "Is there an age requirement for the Royal Lounge?",
+        a: site.spaces.royalLounge.agePolicy,
       },
     ],
   },

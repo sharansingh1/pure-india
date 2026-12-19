@@ -36,18 +36,12 @@ export default function LoungePage() {
           Hookah is available in the lounge (Royal Hookah Lounge, {lounge.address.split(",")[1]?.trim()}).
         </p>
 
-        {lounge.hours ? (
-          <p className="font-montserrat text-muted mb-8">Hours: {lounge.hours}</p>
-        ) : (
-          <p className="font-montserrat text-muted mb-8 italic">
-            {/* TODO(Sharan): confirm lounge hours before publishing */}
-            Hours vary — call {site.phoneEvents} for availability.
-          </p>
-        )}
+        <p className="font-montserrat text-muted mb-4">Hours: {lounge.hours}</p>
+        <p className="font-montserrat text-muted mb-8">{lounge.agePolicy}</p>
 
-        {lounge.agePolicy && (
-          <p className="font-montserrat text-muted mb-8">{lounge.agePolicy}</p>
-        )}
+        <p className="font-montserrat text-gold-bright max-w-2xl mb-8">
+          {site.privateEventsLateNote}
+        </p>
 
         <div className="grid sm:grid-cols-2 gap-5 mb-12">
           {[...media.lounge.gallerySafe, ...media.lounge.galleryFull].map((g, i) => (
