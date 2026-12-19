@@ -5,6 +5,9 @@
 :root {
   --background: #0b0908;
   --foreground: #f4ede1;
+  /* Default/SSR fallback — NavbarWrapper keeps this in sync with the real
+     combined announcement-bar + navbar height once it mounts. */
+  --header-height: 116px;
 
   /* Royal palette — Mughal palace at night overlooking a runway */
   --ink: #0b0908;

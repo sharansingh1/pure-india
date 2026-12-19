@@ -35,8 +35,8 @@ export default function Hero() {
         <Mandala size={820} opacity={0.06} className="-translate-x-1/3" />
       </div>
 
-      {/* Gold corner frame — starts below the fixed announcement bar + nav */}
-      <div className="absolute top-36 sm:top-40 left-4 right-4 sm:left-6 sm:right-6 bottom-4 sm:bottom-6 z-[2] pointer-events-none border border-gold/25">
+      {/* Gold corner frame — the header is reserved space above, not overlapping */}
+      <div className="absolute inset-4 sm:inset-6 z-[2] pointer-events-none border border-gold/25">
         <span className="absolute -top-px -left-px w-10 h-10 border-t-2 border-l-2 border-gold/70" />
         <span className="absolute -top-px -right-px w-10 h-10 border-t-2 border-r-2 border-gold/70" />
         <span className="absolute -bottom-px -left-px w-10 h-10 border-b-2 border-l-2 border-gold/70" />
@@ -48,7 +48,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
-          className="max-w-2xl space-y-7 py-28"
+          className="max-w-2xl space-y-7 py-12"
         >
           <div className="flex justify-start">
             <Eyebrow className="justify-start">

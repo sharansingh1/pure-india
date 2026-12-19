@@ -1,22 +1,21 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { site } from "@/config/site";
 
-export default function AnnouncementBar() {
-  const [dismissed, setDismissed] = useState(false);
-  if (dismissed) return null;
+// Fixed height (h-9 = 36px) — ANNOUNCEMENT_HEIGHT in NavbarWrapper must match.
+export const ANNOUNCEMENT_HEIGHT = 36;
 
+export default function AnnouncementBar({ onDismiss }: { onDismiss: () => void }) {
   return (
-    <div className="relative z-40 bg-burgundy-deep text-ivory text-xs md:text-sm font-montserrat text-center py-2 px-10">
-      <Link href="/buffet" className="hover:text-gold-bright transition-colors">
+    <div className="fixed top-0 left-0 w-full z-50 h-9 flex items-center justify-center bg-burgundy-deep text-ivory text-xs md:text-sm font-montserrat px-10">
+      <Link href="/buffet" className="hover:text-gold-bright transition-colors truncate">
         Lunch Buffet daily {site.lunchBuffet.time} · ${site.lunchBuffet.adultPrice}
       </Link>
       <button
         aria-label="Dismiss announcement"
-        onClick={() => setDismissed(true)}
+        onClick={onDismiss}
         className="absolute right-3 top-1/2 -translate-y-1/2 text-ivory/70 hover:text-ivory"
       >
         <X size={16} />

@@ -23,7 +23,10 @@ export default function MenuPageContent() {
   return (
     <div className="relative bg-ink min-h-screen">
       {/* Sticky category chips */}
-      <nav className="sticky top-16 z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]">
+      <nav
+        style={{ top: "var(--header-height, 5rem)" }}
+        className="sticky z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]"
+      >
         <div className="container mx-auto px-4 flex flex-nowrap gap-2 py-3 whitespace-nowrap">
           {categories.map((cat) => (
             <a
@@ -53,7 +56,7 @@ export default function MenuPageContent() {
 
       <div className="container mx-auto px-4 pb-24 space-y-16">
         {categories.map((cat) => (
-          <section key={cat.slug} id={cat.slug} className="scroll-mt-32">
+          <section key={cat.slug} id={cat.slug} className="scroll-mt-44">
             <h2 className="font-cinzel text-2xl md:text-3xl gold-metal-text font-bold mb-2">
               {cat.category}
             </h2>
@@ -82,7 +85,7 @@ export default function MenuPageContent() {
                   <div
                     key={item.slug}
                     id={item.slug}
-                    className="scroll-mt-32 flex items-center gap-4 border-b border-line/60 pb-4"
+                    className="scroll-mt-44 flex items-center gap-4 border-b border-line/60 pb-4"
                   >
                     {photo && (
                       <div className="relative w-14 h-14 shrink-0 plate-frame">

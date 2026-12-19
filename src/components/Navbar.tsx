@@ -45,7 +45,14 @@ function NavLink({ name, href, active }: { name: string; href: string; active: b
   );
 }
 
-export default function Navbar() {
+// Fixed height at every breakpoint and scroll state — only the background,
+// blur and shadow change on scroll, never the height. That keeps the
+// combined fixed-header height (this + the announcement bar) a known,
+// constant number that NavbarWrapper can reserve space for, so page
+// content never starts underneath the fixed header.
+export const NAVBAR_HEIGHT = 80; // px — matches h-20 below
+
+export default function Navbar({ topOffset = 0 }: { topOffset?: number }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(false);
@@ -64,10 +71,11 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
+        style={{ top: topOffset }}
+        className={`fixed left-0 w-full z-50 h-20 py-5 transition-[background-color,box-shadow,border-color] duration-300 border-b ${
           scrolled
-            ? "bg-black/80 backdrop-blur-md py-3 h-16 border-gold/25 shadow-[0_4px_30px_-10px_rgba(201,162,77,0.35)]"
-            : "bg-gradient-to-b from-black/40 to-transparent py-5 h-20 border-transparent"
+            ? "bg-black/80 backdrop-blur-md border-gold/25 shadow-[0_4px_30px_-10px_rgba(201,162,77,0.35)]"
+            : "bg-gradient-to-b from-black/40 to-transparent border-transparent"
         }`}
       >
         <div className="container mx-auto px-4 flex justify-between items-center h-full gap-4">

@@ -43,7 +43,10 @@ export default function GalleryPageContent({
   return (
     <div className="pb-24">
       {/* Sticky section-jump nav */}
-      <nav className="sticky top-16 z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]">
+      <nav
+        style={{ top: "var(--header-height, 5rem)" }}
+        className="sticky z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]"
+      >
         <div className="container mx-auto px-4 flex flex-nowrap gap-2 py-3 whitespace-nowrap">
           {sections.map((s) => (
             <a
@@ -68,7 +71,7 @@ export default function GalleryPageContent({
       <div className="container mx-auto px-4 pt-12 space-y-20">
         {sections.map((section) =>
           section.images.length > 0 ? (
-            <section key={section.slug} id={section.slug} className="scroll-mt-32">
+            <section key={section.slug} id={section.slug} className="scroll-mt-44">
               <h2 className="font-cinzel text-2xl md:text-3xl gold-metal-text font-bold mb-2">
                 {section.name}
               </h2>
@@ -120,7 +123,7 @@ export default function GalleryPageContent({
         )}
 
         {videos.length > 0 && (
-          <section id="videos" className="scroll-mt-32">
+          <section id="videos" className="scroll-mt-44">
             <h2 className="font-cinzel text-2xl md:text-3xl gold-metal-text font-bold mb-2">Videos</h2>
             <SectionDivider align="left" className="mb-4" />
             <p className="text-muted font-montserrat max-w-2xl mb-6">
