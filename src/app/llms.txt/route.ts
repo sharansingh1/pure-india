@@ -36,6 +36,7 @@ export function GET() {
     `${site.url}/order — Order online`,
     `${site.url}/about — Our story`,
     `${site.url}/faq — FAQ`,
+    `${site.url}/gallery — Photo & video gallery`,
   ];
 
   return new Response(lines.join("\n"), {

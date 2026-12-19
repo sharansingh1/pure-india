@@ -11,6 +11,13 @@ export interface MediaAsset {
   poster?: string;
 }
 
+export interface VideoAsset {
+  src: string; // empty until the real file lands — hide until then
+  poster: MediaAsset;
+  alt: string;
+  caption: string;
+}
+
 export const media = {
   hero: {
     videoMp4: "", // TODO: /videos/hero-runway-dining.mp4 (final shoot)
@@ -113,5 +120,34 @@ export const media = {
   team: {
     chef: null as MediaAsset | null,
     owners: null as MediaAsset | null,
+  },
+
+  // Walkthrough videos — src stays empty (hidden everywhere) until the real
+  // file drops in at the exact path noted; poster uses the current stand-in.
+  videos: {
+    hero: {
+      src: "", // /videos/hero-runway-dining.mp4
+      poster: { src: "/images/hero-background.jpg", alt: "View of the Strip and runway from the dining room", width: 1920, height: 1080 },
+      alt: "Planes landing and the Strip at dusk, seen from the dining room",
+      caption: "The view from our dining room",
+    } as VideoAsset,
+    buffet: {
+      src: "", // /videos/buffet.mp4
+      poster: { src: "/images/indian-buffet-food-real.png", alt: "Lunch buffet spread", width: 1200, height: 900 },
+      alt: "A walk down the daily lunch buffet line",
+      caption: "Our daily lunch buffet",
+    } as VideoAsset,
+    banquetWalkthrough: {
+      src: "", // /videos/banquet-walkthrough.mp4
+      poster: { src: "/images/banquet-hall.png", alt: "Royal Banquet Hall", width: 1600, height: 1000 },
+      alt: "A walkthrough of the Royal Banquet Hall",
+      caption: "Royal Banquet Hall walkthrough",
+    } as VideoAsset,
+    lounge: {
+      src: "", // /videos/lounge.mp4
+      poster: { src: "/images/restaurant-interior.png", alt: "The Royal Lounge", width: 1600, height: 1000 },
+      alt: "Inside The Royal Lounge",
+      caption: "The Royal Lounge",
+    } as VideoAsset,
   },
 };
