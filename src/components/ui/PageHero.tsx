@@ -16,9 +16,9 @@ export default function PageHero({
   subtitle?: string;
 }) {
   return (
-    <div className="relative overflow-hidden bg-ink-2 border-b border-line pb-10 pt-4">
+    <div className="relative isolate overflow-hidden bg-ink-2 border-b border-line pb-10 pt-4">
       <JaliBackground opacity={0.05} />
-      <div className="absolute -right-24 -top-24 pointer-events-none opacity-60">
+      <div className="absolute -right-24 -top-24 w-[420px] h-[420px] overflow-hidden pointer-events-none opacity-60">
         <Mandala size={420} opacity={0.06} />
       </div>
       <div className="container mx-auto px-4 relative">

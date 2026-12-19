@@ -15,7 +15,7 @@ export default function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-ink">
+    <section className="relative isolate min-h-screen w-full overflow-hidden bg-ink">
       <div className="absolute inset-0 z-0">
         <Image
           src={media.hero.poster.src}

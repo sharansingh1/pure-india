@@ -236,6 +236,41 @@ export default function Home() {
 
       <ReviewsSection />
 
+      {/* Gallery teaser */}
+      <Section variant="ink-jali">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <Eyebrow className="mb-3">See It For Yourself</Eyebrow>
+            <h2 className="font-cinzel text-3xl md:text-4xl gold-metal-text font-bold">Gallery</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            {[
+              { src: media.dishes["classic-butter-chicken"].src, alt: media.dishes["classic-butter-chicken"].alt },
+              { src: media.buffet.spread.src, alt: media.buffet.spread.alt },
+              { src: media.banquet.gallery[0].src, alt: media.banquet.gallery[0].alt },
+              { src: media.viewNight.src, alt: media.viewNight.alt },
+            ].map((img, i) => (
+              <Link
+                key={i}
+                href="/gallery"
+                className="card-ornate relative aspect-square overflow-hidden block"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+              </Link>
+            ))}
+          </div>
+          <div className="text-center">
+            <SecondaryLink href="/gallery" label="See Full Gallery" />
+          </div>
+        </div>
+      </Section>
+
       {/* Visit */}
       <Section variant="ink-jali">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10">

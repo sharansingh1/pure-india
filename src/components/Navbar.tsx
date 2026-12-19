@@ -20,6 +20,7 @@ const navLinks = [
   { name: "Menu", href: "/menu" },
   { name: "Lunch Buffet", href: "/buffet" },
   { name: "Events", href: "/private-events", dropdown: eventLinks },
+  { name: "Gallery", href: "/gallery" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];

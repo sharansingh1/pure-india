@@ -43,8 +43,8 @@ export default function GalleryPageContent({
   return (
     <div className="pb-24">
       {/* Sticky section-jump nav */}
-      <nav className="sticky top-16 md:top-20 z-30 bg-ink border-b border-gold/20 overflow-x-auto shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]">
-        <div className="container mx-auto px-4 flex gap-2 py-3 whitespace-nowrap">
+      <nav className="sticky top-16 md:top-20 z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]">
+        <div className="container mx-auto px-4 flex flex-nowrap gap-2 py-3 whitespace-nowrap">
           {sections.map((s) => (
             <a
               key={s.slug}
