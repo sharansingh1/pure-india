@@ -4,7 +4,7 @@ import { generateBreadcrumbSchema } from "@/lib/breadcrumbs";
 export default function Breadcrumbs({ trail }: { trail: { name: string; url: string }[] }) {
   return (
     <>
-      <nav aria-label="Breadcrumb" className="container mx-auto px-4 pt-28 pb-2">
+      <nav aria-label="Breadcrumb" className="container mx-auto px-4 pt-20 pb-2">
         <ol className="flex flex-wrap gap-2 text-xs text-muted font-montserrat">
           {trail.map((item, i) => (
             <li key={item.url} className="flex items-center gap-2">
