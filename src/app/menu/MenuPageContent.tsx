@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { UtensilsCrossed } from "lucide-react";
 import { menuItems, lunchBuffetCategory, type MenuCategoryData } from "@/data/menu";
 import { DishBadges } from "@/components/ui/Badge";
 import { site } from "@/config/site";
@@ -57,7 +58,14 @@ export default function MenuPageContent() {
               {cat.category}
             </h2>
             <SectionDivider align="left" className="mb-4" />
-            {cat.note && <p className="text-muted font-montserrat text-sm mb-4">{cat.note}</p>}
+            {cat.note && (
+              <div className="inline-flex items-center gap-2.5 bg-gold/10 border border-gold/30 rounded-md px-4 py-2 mb-5">
+                <UtensilsCrossed size={15} className="text-gold shrink-0" />
+                <p className="text-gold-bright font-montserrat text-sm font-semibold">
+                  {cat.note}
+                </p>
+              </div>
+            )}
             {cat.slug === "buffet" && (
               <p className="text-ivory/90 font-montserrat mb-4">
                 {site.lunchBuffet.days} {site.lunchBuffet.time} · Rotating curries, tandoori,
