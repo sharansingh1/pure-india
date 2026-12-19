@@ -23,7 +23,7 @@ export default function MenuPageContent() {
   return (
     <div className="relative bg-ink min-h-screen">
       {/* Sticky category chips */}
-      <nav className="sticky top-16 md:top-20 z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]">
+      <nav className="sticky top-16 z-30 bg-ink border-b border-gold/20 overflow-x-auto overflow-y-hidden shadow-[0_8px_16px_-8px_rgba(0,0,0,0.6)]">
         <div className="container mx-auto px-4 flex flex-nowrap gap-2 py-3 whitespace-nowrap">
           {categories.map((cat) => (
             <a

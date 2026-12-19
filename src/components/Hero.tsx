@@ -36,7 +36,7 @@ export default function Hero() {
       </div>
 
       {/* Gold corner frame — starts below the fixed announcement bar + nav */}
-      <div className="absolute top-32 sm:top-36 left-4 right-4 sm:left-6 sm:right-6 bottom-4 sm:bottom-6 z-[2] pointer-events-none border border-gold/25">
+      <div className="absolute top-36 sm:top-40 left-4 right-4 sm:left-6 sm:right-6 bottom-4 sm:bottom-6 z-[2] pointer-events-none border border-gold/25">
         <span className="absolute -top-px -left-px w-10 h-10 border-t-2 border-l-2 border-gold/70" />
         <span className="absolute -top-px -right-px w-10 h-10 border-t-2 border-r-2 border-gold/70" />
         <span className="absolute -bottom-px -left-px w-10 h-10 border-b-2 border-l-2 border-gold/70" />
